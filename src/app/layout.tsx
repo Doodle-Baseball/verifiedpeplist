@@ -15,11 +15,12 @@ import { NavigationProgress } from '@/components/layout/navigation-progress';
 /**
  * One grotesque for the whole site: weight, not family, separates the heavy
  * uppercase headings from body copy. 400 carries body text, 800 the display
- * type, so both ends of the range have to be requested here.
+ * type. No `weight` list: Archivo is a variable font, so one file covers every
+ * weight from 100 to 900, where listing six weights made the browser download
+ * (and preload) six separate files before the text could render.
  */
 const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-archivo',
   display: 'swap',
 });

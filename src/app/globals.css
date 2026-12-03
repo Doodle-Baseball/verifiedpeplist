@@ -707,12 +707,18 @@
   50% { opacity: 1; }
 }
 
-/* Splash-screen safety net: the overlay dismisses itself even when its script
-   never runs (a crawler's rendering snapshot, a failed or slow bundle), so the
-   page underneath is never left covered. The script normally removes the
-   overlay well before this starts. */
+/* Splash-screen timing: hold, then fade, counted from the first paint. Pure
+   CSS so the splash never waits for the page's script (a slow phone, a
+   crawler's rendering snapshot, a failed bundle); the script only removes the
+   overlay once this has finished. Durations are set inline by LoadingScreen. */
 .splash-self-dismiss {
-  animation: splash-self-dismiss 0.2s ease-out 1.5s forwards;
+  animation: splash-self-dismiss var(--splash-fade, 180ms) ease-out var(--splash-hold, 300ms) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-self-dismiss {
+    animation-delay: 0s;
+    animation-duration: 0s;
+  }
 }
 
 @keyframes splash-self-dismiss {
