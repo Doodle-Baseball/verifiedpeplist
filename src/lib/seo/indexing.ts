@@ -65,13 +65,16 @@ const PRIVATE_PATHS: ReadonlySet<string> = new Set(['/thanks', '/extension/welco
  */
 const INDEXABLE_PATHS: ReadonlySet<string> = new Set<string>();
 
+/** The reason {@link applyIndexablePaths} gives; the daily alert ignores it because it is deliberate. */
+export const SITE_NOINDEX_REASON = 'the whole site is noindex (site setting)';
+
 /** Takes every page outside {@link INDEXABLE_PATHS} out of search; the listed pages keep their own decision. */
 export function applyIndexablePaths(path: string, decision: IndexDecision): IndexDecision {
   if (INDEXABLE_PATHS.has(path)) return decision;
   return {
     ...decision,
     indexable: false,
-    reasons: [...decision.reasons, 'the whole site is noindex (site setting)'],
+    reasons: [...decision.reasons, SITE_NOINDEX_REASON],
   };
 }
 

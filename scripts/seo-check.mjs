@@ -2,7 +2,8 @@
 // SEO build check (B7). Fails the deploy when the site about to go live would:
 //   - put a star or emoji in any title or description,
 //   - give two or more pages the same title,
-//   - (production only) output noindex on "/",
+//   - (production only) output noindex on "/" (a warning for now: the site is
+//     kept out of search on purpose, see INDEXABLE_PATHS),
 //   - block Googlebot with "Disallow: /" in robots.txt.
 //
 // Runs as `postbuild` (so `npm run build` on Vercel runs it after `next build`):
@@ -213,7 +214,10 @@ async function main() {
     if (isProduction) {
       const home = pages.find((page) => page.path === '/');
       if (!home || home.status !== 200) fail(`"/" answered ${home?.status ?? 'nothing'}`);
-      else if (/noindex/i.test(home.robots ?? '')) fail('"/" outputs noindex');
+      // The whole site is noindex on purpose for now (INDEXABLE_PATHS in
+      // src/lib/seo/indexing.ts), so this warns instead of stopping the deploy.
+      // Turn it back into fail() once "/" is meant to be indexed again.
+      else if (/noindex/i.test(home.robots ?? '')) warn('"/" outputs noindex (site is kept out of search on purpose)');
     }
 
     console.log(`[seo-check] ${pages.length} pages crawled, ${noindexCount} noindex.`);
