@@ -13,6 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeo(PAGE.path, pageMetadata(PAGE));
 }
 
+const LIST_CLASS = 'list-disc space-y-1.5 pl-5 marker:text-accent';
+
 const SECTIONS: LegalSection[] = [
   {
     id: 'acceptance',
@@ -20,71 +22,120 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          By using {site.name} you agree to these terms. If you do not agree with any part of them, please stop
-          using the site. We may update this page as the site changes; the date shown above is the last revision,
-          and continuing to use {site.name} after a change means you accept the revised terms.
+          These terms are the agreement between you and {site.name} for your use of {site.domain} and
+          everything on it. By opening any page of this site you accept them. If you do not accept them, stop
+          using the site. That is the only remedy either of us needs.
+        </p>
+        <p>
+          Read these terms together with our{' '}
+          <Link href="/disclaimer" className="font-semibold text-brand hover:underline">
+            Legal Disclaimers
+          </Link>{' '}
+          and{' '}
+          <Link href="/privacy" className="font-semibold text-brand hover:underline">
+            Privacy Policy
+          </Link>
+          . Where the Disclaimers address a subject in more detail, that detail applies in addition to what is
+          written here. You also confirm that you are at least 21 years old and are using this site in a
+          research, professional or educational capacity.
         </p>
       </>
     ),
   },
   {
     id: 'what-we-provide',
-    heading: 'What this site provides',
+    heading: 'What we provide',
     body: (
       <>
         <p>
-          {site.name} is an informational price-comparison tool for research compounds. We collect publicly
-          listed prices, pack sizes and certificates of analysis from third-party suppliers and present them
-          side by side so they can be compared.
+          {site.name} is an independent index of peptide pricing. We read prices that suppliers publish on
+          their own storefronts, normalise them to a single comparable unit (cost per milligram) and present
+          them beside supplier profiles, published certificates of analysis, current discount codes and a set
+          of free calculators.
         </p>
         <p>
-          We do not manufacture, sell, store, ship or handle any product listed on this site. Every purchase is
-          a transaction between you and the supplier, on the supplier&rsquo;s own site, under the
-          supplier&rsquo;s own terms. Questions about orders, payment, delivery, returns or product quality go
-          to that supplier, not to us.
+          We provide information and arithmetic. That is the entire service. We give no warranty that the site
+          will be uninterrupted, error-free or available at any particular moment, and we may add, change,
+          suspend or withdraw any part of it, including any page, tool, listing or feature, at any time and
+          without notice to you.
         </p>
       </>
     ),
   },
   {
-    id: 'research-use',
+    id: 'we-do-not-sell',
+    heading: 'We are not a seller and not a party to your purchase',
+    body: (
+      <>
+        <p className="font-semibold text-content">
+          {site.name} sells nothing. We do not manufacture, compound, formulate, package, label, import,
+          stock, ship or sell any substance.
+        </p>
+        <p>
+          Every purchase you make after leaving this site is a contract between you and that supplier, under
+          that supplier&rsquo;s own terms. We take no payment, hold no funds, carry no stock and dispatch no
+          orders. We have no power to cancel an order, alter a price, chase a delivery, issue a refund or
+          arbitrate a dispute, and nothing on this site should be read as an offer to sell.
+        </p>
+        <p>
+          If an order goes wrong, the supplier is the party that can fix it. Tell us too, if you like. A
+          pattern of complaints is useful information about a listing, but understand that we can act on our
+          index, not on your order.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'research-use-only',
     heading: 'Research use only',
     body: (
       <>
         <p>
-          Everything listed on {site.name} is presented for laboratory and research purposes only. Nothing on
-          this site is intended for human or animal consumption, and nothing here is medical advice, a dosing
-          recommendation or an endorsement of any compound or supplier.
+          Everything referenced on this site is presented as being for laboratory research use only, and never
+          for human or animal consumption. Nothing indexed here is a food, supplement, cosmetic, drug or
+          household product, and no statement on this site has been evaluated by the FDA.
         </p>
         <p>
-          You are responsible for knowing and following the laws that apply where you live. See the full{' '}
-          <Link href="/disclaimer" className="font-semibold text-accent hover:underline">
-            legal disclaimer
-          </Link>{' '}
-          for the complete research-use notice.
+          You agree that you will not use this site to source anything for consumption by a person or an
+          animal, and that determining what you may lawfully acquire, import, possess and handle in your own
+          jurisdiction is your responsibility alone. The presence of a listing in our index is not advice that
+          it is lawful for you to obtain.
         </p>
       </>
     ),
   },
   {
-    id: 'accuracy',
-    heading: 'Accuracy of prices and listings',
+    id: 'pricing-accuracy',
+    heading: 'Prices are observations, not offers',
     body: (
       <>
         <p>
-          Prices, stock states and certificates change without notice. Every price on {site.name} carries the
-          time it was last observed, and that timestamp is the honest limit of what we can promise: the figure
-          was correct when we recorded it, not necessarily at the moment you read it.
+          Each price on this site is a record of what a supplier published at the moment we read it, shown
+          with the time it was observed. It is not a quotation, not an offer, and not a promise that the price
+          is still live. Suppliers change prices, run promotions, restructure vial sizes and sell out without
+          telling us.
         </p>
         <p>
-          Always confirm the current price, size and availability on the supplier&rsquo;s own page before
-          buying. If you spot a listing that is wrong or out of date, tell us through the{' '}
-          <Link href="/contact" className="font-semibold text-accent hover:underline">
-            contact page
-          </Link>{' '}
-          and we will correct it.
+          We work to keep the index accurate and we correct reported errors promptly, but we do not warrant
+          that any price, stock status, specification or supplier detail is complete, current or error-free.
+          Confirm the price on the supplier&rsquo;s own site before you buy. Where a price has aged past our
+          staleness threshold we mark it rather than present it as current, and you agree not to rely on any
+          figure here as the basis of a transaction without checking it first.
         </p>
       </>
+    ),
+  },
+  {
+    id: 'tools',
+    heading: 'Calculators and tools',
+    body: (
+      <p>
+        Our calculators perform arithmetic on the numbers you type in. They have no knowledge of your
+        material, your study, your equipment or your jurisdiction, and their output is a computation rather
+        than a recommendation. The tools are provided for convenience and education only, without warranty of
+        fitness for any purpose, and you are responsible for verifying any figure independently before it
+        informs a decision. Do not treat a number from this site as a protocol.
+      </p>
     ),
   },
   {
@@ -92,13 +143,45 @@ const SECTIONS: LegalSection[] = [
     heading: 'Acceptable use',
     body: (
       <>
-        <p>You agree not to:</p>
-        <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">
-          <li>Scrape, harvest or bulk-copy the site&rsquo;s data for a competing commercial service.</li>
-          <li>Interfere with the site&rsquo;s operation, security or availability, or attempt to gain access to any non-public area of it.</li>
-          <li>Misrepresent {site.name} as the seller of any product, or imply that we endorse a supplier when we do not.</li>
-          <li>Use the site for any unlawful purpose or in breach of the research-use restrictions above.</li>
+        <p>The site is here to be read and used. You agree not to:</p>
+        <ul className={LIST_CLASS}>
+          <li>Scrape, harvest, mirror or bulk-copy our pricing index, comparisons or database for a competing service.</li>
+          <li>Use automated systems in a way that burdens our infrastructure, or circumvent any rate limit, block or robots directive.</li>
+          <li>Attempt to access the administrator area, any non-public endpoint, or any account or data that is not yours.</li>
+          <li>Probe, scan, interfere with or test the vulnerability of the site or its hosting.</li>
+          <li>Introduce malware, or use the site to distribute spam or unlawful material.</li>
+          <li>Submit false, misleading or fraudulent information through any form, including a listing application.</li>
+          <li>Misrepresent an affiliation with {site.name}, or imply that we endorse you, your products or your business.</li>
+          <li>Use the site for anything unlawful where you are, or to source material for consumption.</li>
         </ul>
+        <p>
+          We may restrict or withdraw access to anyone who breaches this section, without notice and at our
+          discretion.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'listings',
+    heading: 'Supplier listings and our editorial control',
+    body: (
+      <>
+        <p>
+          Which suppliers we list, how we describe them and where they place in a comparison are editorial
+          decisions that rest with us. Ranking follows price and verification data. It is not for sale, and no
+          supplier can buy, negotiate or influence its position.
+        </p>
+        <p>
+          A paid listing arrangement, set out on the{' '}
+          <Link href="/supplier-listing" className="font-semibold text-brand hover:underline">
+            supplier listing
+          </Link>{' '}
+          page, buys presence in the directory and nothing more. It does not buy a rank, a rating, a favourable
+          write-up, immunity from a correction, or the removal of an unflattering fact. We may decline,
+          suspend, amend or remove any listing at any time, including where a supplier&rsquo;s published
+          information turns out to be inaccurate, and fees are handled under the terms given at the point of
+          application.
+        </p>
       </>
     ),
   },
@@ -108,17 +191,18 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          {site.name} links out to supplier sites, laboratory documents and other third-party pages. We do not
-          control that content and are not responsible for it. A link is not an endorsement.
+          This site links out to supplier storefronts, laboratories and other third-party resources. We do not
+          control those sites, we do not vet their content on an ongoing basis, and a link is not an
+          endorsement. Once you follow one, that site&rsquo;s terms and privacy policy govern what happens
+          next.
         </p>
         <p>
-          Some outbound links are affiliate links, meaning we may earn a commission if you buy through them at
-          no extra cost to you. A commission never changes the price you pay and never changes where a supplier
-          appears in a comparison; ranking follows the numbers alone. See the{' '}
-          <Link href="/supplier-listing" className="font-semibold text-accent hover:underline">
-            supplier listing page
+          Some outbound links are affiliate links, and we may earn a commission when you use one. The
+          commission comes out of the supplier&rsquo;s margin and never increases your price. Our{' '}
+          <Link href="/disclaimer" className="font-semibold text-brand hover:underline">
+            affiliate disclosure
           </Link>{' '}
-          for how those relationships work.
+          sets this out in full, in line with FTC guidance.
         </p>
       </>
     ),
@@ -129,13 +213,17 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          The {site.name} name, design, written guides and the way our comparisons are compiled and presented
-          belong to us. Supplier names, logos and product images belong to their respective owners and appear
-          here for identification in a comparison context.
+          The design, text, layout, code, calculators, comparison methodology and the compiled pricing index
+          are owned by {site.name} or used under licence, and are protected by copyright and database rights.
+          You may read the site, print pages for your own research use, and quote short extracts with a visible
+          credit and a link back.
         </p>
         <p>
-          You are welcome to quote or cite our pages with attribution and a link. You may not republish the site
-          wholesale or present our data as your own.
+          You may not reproduce the index at scale, republish our comparisons, or build a derivative or
+          competing dataset from them without written permission. Supplier names, logos and trade marks belong
+          to their respective owners and appear here for identification only, which implies no affiliation or
+          endorsement in either direction. If you believe something here infringes your rights, write to us and
+          we will look into it promptly.
         </p>
       </>
     ),
@@ -146,13 +234,53 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          {site.name} is provided as is, without warranties of any kind. We do not guarantee that the site will
-          be uninterrupted, error-free, or that every price and document shown is current and accurate.
+          The site and everything on it are provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo;
+          without warranty of any kind, express or implied, including implied warranties of merchantability,
+          fitness for a particular purpose, accuracy and non-infringement.
         </p>
         <p>
-          To the fullest extent the law allows, we are not liable for any loss arising from your use of this
-          site or from any purchase you make from a third-party supplier you found through it. That includes
-          losses from out-of-date pricing, a supplier&rsquo;s conduct, or the quality of anything they ship.
+          To the fullest extent the law allows, {site.name} and its operators are not liable for any indirect,
+          incidental, consequential, special, exemplary or punitive loss, nor for lost profits, lost data or
+          business interruption, arising from your use of this site. This includes loss connected with any
+          product you obtain from a listed supplier, with a price or specification that was inaccurate or
+          out of date, with reliance on calculator output, or with any dealing you have with a third party
+          found through us.
+        </p>
+        <p>
+          Nothing in these terms excludes or limits liability that cannot lawfully be excluded or limited. Some
+          jurisdictions do not allow certain exclusions, so parts of this section may not apply to you, and in
+          that case the remainder still stands.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'indemnity',
+    heading: 'Indemnity',
+    body: (
+      <p>
+        You agree to indemnify and hold harmless {site.name} and its operators against any claim, loss,
+        liability, damage, cost or expense, including reasonable legal fees, arising from your use of this
+        site, your breach of these terms, your purchase or handling of any third-party product, or your breach
+        of any law that applies to you.
+      </p>
+    ),
+  },
+  {
+    id: 'changes-and-severance',
+    heading: 'Changes, severance and the rest',
+    body: (
+      <>
+        <p>
+          We may revise these terms as the site and the law change, and a revision takes effect when it is
+          published here. The date above shows the current version; continuing to use the site after a change
+          means you accept it.
+        </p>
+        <p>
+          If any provision of these terms is found unenforceable, it is severed and the remainder continues in
+          force. A failure to enforce a provision is not a waiver of it. These terms are the entire agreement
+          between us about your use of this site, and they do not create any partnership, agency or employment
+          relationship between you and {site.name}.
         </p>
       </>
     ),
@@ -161,19 +289,18 @@ const SECTIONS: LegalSection[] = [
     id: 'contact',
     heading: 'Questions about these terms',
     body: (
-      <>
-        <p>
-          Write to us at{' '}
-          <a href={`mailto:${site.contactEmail}`} className="font-semibold text-accent hover:underline">
-            {site.contactEmail}
-          </a>{' '}
-          or through the{' '}
-          <Link href="/contact" className="font-semibold text-accent hover:underline">
-            contact page
-          </Link>
-          .
-        </p>
-      </>
+      <p>
+        If anything here is unclear, or you need to report an error, a rights issue or a problem with a
+        listing, write to us at{' '}
+        <a href={`mailto:${site.contactEmail}`} className="font-semibold text-brand hover:underline">
+          {site.contactEmail}
+        </a>{' '}
+        or through the{' '}
+        <Link href="/contact" className="font-semibold text-brand hover:underline">
+          contact page
+        </Link>
+        . We would rather answer a question early than argue about a clause later.
+      </p>
     ),
   },
 ];
@@ -185,20 +312,20 @@ export default async function TermsPage() {
       structuredData={<PageSeo seo={PAGE} />}
       eyebrow="Legal"
       title={seo?.h1 || 'Terms of Service'}
-      updated="September 2026"
+      updated="December 2026"
       sections={SECTIONS}
       intro={
-        <p>
-          These terms govern your use of {site.name}. They sit alongside our{' '}
-          <Link href="/privacy" className="font-semibold text-accent hover:underline">
-            privacy policy
-          </Link>{' '}
-          and{' '}
-          <Link href="/disclaimer" className="font-semibold text-accent hover:underline">
-            legal disclaimer
-          </Link>
-          , and apply to every page on {site.domain}.
-        </p>
+        <>
+          <p>
+            These are the rules for using {site.name}. They are deliberately written to be read, because terms
+            nobody understands protect nobody. The essentials: we index prices, we do not sell anything, our
+            figures are observations rather than offers, and ranking is never for sale.
+          </p>
+          <p>
+            They apply to every page on {site.domain} and to every visitor, whether you came for a single
+            price check or you use this index every week.
+          </p>
+        </>
       }
     />
   );

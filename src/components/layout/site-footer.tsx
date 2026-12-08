@@ -14,8 +14,8 @@ export function SiteFooter() {
     >
       <div className="mx-auto max-w-shell px-4 py-16">
         <div className="flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10">
-          <h2 className="max-w-xl text-[clamp(2.25rem,6vw,4rem)] leading-[0.95] text-content">
-            Compare before you <span className="text-brand">buy.</span>
+          <h2 className="max-w-2xl text-[clamp(2.25rem,6vw,4rem)] leading-[0.95] text-content">
+            Priced <span className="text-brand">per mg.</span>
           </h2>
           <a
             href={`mailto:${site.contactEmail}`}
@@ -74,10 +74,13 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6">
+        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <span className="eyebrow">
             © {year} {site.name}. All rights reserved.
           </span>
+          <p className="text-xs leading-relaxed text-faint sm:text-right">
+            Some outbound links earn a commission. Ranking is unaffected.
+          </p>
         </div>
       </div>
     </footer>

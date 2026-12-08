@@ -92,28 +92,28 @@ export function ListingBenefits() {
       <div data-reveal className="text-center">
         <p className="eyebrow text-accent">What you get</p>
         <h2 id="benefits-heading" className="mx-auto mt-3 max-w-2xl text-xl font-bold leading-snug tracking-tight text-content sm:text-3xl">
-          Why promote <span className="text-accent">your peptide brand</span> on {site.name}
+          Where researchers are already <span className="text-accent">comparing prices</span>
         </h2>
       </div>
       <div className="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
         <BenefitCard
           index={0}
           art={<ProfileArt />}
-          title="A dedicated brand page"
-          body="Your company information, products, COAs and website link on one page buyers can check before they order."
+          title="A brand page buyers can check"
+          body="Your company details, your products, your certificates and your store link on one page: the page a cautious buyer opens before they commit to an order."
         />
         <BenefitCard
           index={1}
           raised
           art={<BacklinkArt />}
           title="A backlink to your brand"
-          body={`A link from ${site.name} to your website, placed on your brand page so readers can click straight through to your store.`}
+          body={`A followable link from ${site.name} to your store, placed on your brand page so a reader who has just compared you favourably can act on it immediately.`}
         />
         <BenefitCard
           index={2}
           art={<ComparisonArt />}
-          title="Compared where buyers decide"
-          body="Your products appear in our price-comparison directory, normalised to cost per mg next to other suppliers."
+          title="In the comparison itself"
+          body="Your products sit in the directory normalised to cost per mg, next to every other supplier. Not an advert beside the results: a row inside them."
         />
       </div>
     </section>

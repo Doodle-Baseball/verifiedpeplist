@@ -92,8 +92,8 @@ export function SupplierSpotlight({ supplier }: { supplier: SpotlightSupplier })
 
         <div className="flex items-start justify-between gap-2">
           {/* Same badge as "Featured" on supplier cards: gold-edged green pill with a gold star. */}
-          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-pill border border-coupon bg-gradient-to-r from-accent to-accent-strong px-2.5 py-1 text-micro font-black uppercase tracking-wide text-surface-raised shadow-sm">
-            <StarIcon className="h-3 w-3 fill-current text-coupon" />
+          <span className="inline-flex items-center whitespace-nowrap gap-1.5 rounded-pill border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-3 py-1 text-micro font-black uppercase tracking-wider text-white shadow-[0_2px_6px_-1px_rgb(var(--accent-strong)/0.55)]">
+            <StarIcon className="h-3 w-3 fill-current text-coupon drop-shadow-sm" />
             Recommended Supplier
           </span>
           <button

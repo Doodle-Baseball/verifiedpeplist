@@ -183,14 +183,15 @@ export function ListingHero({ heading, supplierCount }: { heading: string | null
               <AccentedHeading text={heading} />
             ) : (
               <>
-                Promote your peptide brand. <span className="text-accent">Reach more buyers.</span>
+                Get your brand into the <span className="text-accent">price comparison.</span>
               </>
             )}
           </h1>
 
           <p className="animate-fade-up animate-delay-200 mt-5 max-w-xl text-lg leading-relaxed text-muted lg:text-xl">
-            Put your brand where researchers compare suppliers by cost per mg. You get a dedicated brand page, your
-            products in our comparison directory, and a backlink to your store.
+Researchers do not browse here, they decide here. A listing puts your products inside the cost-per-mg
+            comparison they are already reading, on a brand page that answers their questions, with a link
+            straight to your store.
           </p>
 
           <div className="animate-fade-up animate-delay-300 mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">

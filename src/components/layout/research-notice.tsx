@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { RESEARCH_USE_NOTICE } from '@/config/site';
+import { RESEARCH_USE_NOTICE_SHORT } from '@/config/site';
 import { WarningIcon } from '@/components/icons/icons';
 
 export function ResearchNotice() {
@@ -14,13 +14,13 @@ export function ResearchNotice() {
           <strong className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-content">
             Research Use Only.
           </strong>{' '}
-          {RESEARCH_USE_NOTICE.replace('Research Use Only. ', '')}
+          {RESEARCH_USE_NOTICE_SHORT}
         </span>
         <Link
           href="/disclaimer"
           className="font-bold text-brand underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-brand"
         >
-          View full disclaimers →
+          Full disclaimers →
         </Link>
       </p>
     </div>

@@ -27,79 +27,116 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeo(PAGE.path, pageMetadata(PAGE));
 }
 
+/** The rules we hold ourselves to, written so a reader can check whether we keep them. */
 const PRINCIPLES: { title: string; body: string; icon: React.ReactNode }[] = [
   {
-    title: 'Real numbers or none at all',
-    body: 'Every price on this site carries the time it was last observed. We show empty states rather than a placeholder price, a fabricated review count, or a mocked-up COA.',
+    title: 'A real number or an empty space',
+    body: 'Every price carries the moment it was observed. Where we have none, the space stays blank, never an estimate or a placeholder.',
     icon: <ShieldCheckIcon className="h-5 w-5" />,
   },
   {
-    title: 'Ranked by price, not commission',
-    body: 'When we do earn a commission from a listed supplier, it never changes the price a buyer pays and never changes where that supplier ranks. That policy is disclosed on every page it applies to.',
+    title: 'Rank is never for sale',
+    body: 'Position follows cost per milligram and verification data. Paying to be listed buys presence in the directory and nothing more.',
     icon: <CheckBadgeIcon className="h-5 w-5" />,
   },
   {
-    title: 'We are a comparison tool, not a seller',
-    body: `${site.name} does not manufacture, sell, or ship anything. Every purchase happens directly between you and a third-party supplier, see our full disclaimer for the details.`,
+    title: 'We index, we do not sell',
+    body: `${site.name} stocks nothing and ships nothing. Every purchase is between you and a third-party supplier.`,
     icon: <GlobeIcon className="h-5 w-5" />,
   },
 ];
 
-/** How VerifiedPepList turns supplier listings into one comparison, in the order it happens. */
+/** How a supplier's own storefront price becomes one comparable number, in the order it happens. */
 const HOW_IT_WORKS: { title: string; body: string }[] = [
   {
-    title: 'We read each supplier\'s own prices',
-    body: `${site.name} records the prices suppliers publish on their own product pages, along with stock status and the time each price was seen. Nothing is estimated or filled in.`,
+    title: 'We read the supplier’s own price',
+    body: 'Price, vial size, pack quantity, stock status and the moment we saw it, taken from the supplier’s own product page.',
   },
   {
-    title: 'Every listing becomes a cost per mg',
-    body: `A 5 mg vial, a 10 mg vial and a 10-vial kit can't be compared by sticker price. ${site.name} divides each price by the total milligrams in the pack, so every supplier is ranked on the same number.`,
+    title: 'Everything becomes a cost per mg',
+    body: 'We divide price by the total milligrams in the pack, so a multipack is judged on what it actually delivers.',
   },
   {
-    title: 'COAs and coupon codes sit beside the price',
-    body: `Where a supplier publishes a certificate of analysis, ${site.name} links it from the listing, and where a supplier has a discount code, the code is shown next to its prices.`,
+    title: 'Certificates and codes sit beside it',
+    body: 'Where a supplier publishes a certificate of analysis, we link the document itself. Working discount codes sit next to the price.',
+  },
+  {
+    title: 'Stale prices get flagged, not hidden',
+    body: 'Past a staleness threshold a figure is marked rather than served as current, and out-of-stock listings are filtered out before ranking.',
   },
 ];
 
-/** The main parts of VerifiedPepList, each linked, so a visitor (and a search engine) sees what the site holds. */
+/** The main parts of the site, each linked, so a visitor (and a search engine) sees what is here. */
 const SITE_AREAS: { title: string; body: string; href: string; icon: React.ReactNode }[] = [
   {
     title: 'Compare prices per mg',
-    body: 'Every supplier that sells a compound, ranked by cost per milligram.',
-    href: '/price-checker',
+    body: 'Every supplier stocking a compound, ranked on cost per milligram.',
+    href: '/',
     icon: <SearchIcon className="h-5 w-5" />,
   },
   {
     title: 'Browse suppliers',
-    body: 'Each supplier\'s products, prices, shipping, payment options and COAs.',
+    body: 'A profile per supplier: products, prices, shipping and certificates.',
     href: '/supplier',
     icon: <StoreIcon className="h-5 w-5" />,
   },
   {
     title: 'Find coupon codes',
-    body: 'The current discount code for every supplier we track, ready to copy.',
+    body: 'The current code for every supplier, with the date it was verified.',
     href: '/coupon',
     icon: <TagIcon className="h-5 w-5" />,
   },
   {
-    title: 'Check COAs',
-    body: 'Certificates of analysis that suppliers publish, by compound and supplier.',
+    title: 'Read the lab reports',
+    body: 'Certificates of analysis, searchable by compound and by supplier.',
     href: '/coas',
     icon: <FlaskIcon className="h-5 w-5" />,
   },
   {
     title: 'Use the free tools',
-    body: 'Price per mg, reconstitution and COA reading, worked out for you.',
+    body: 'Cost per mg, reconstitution maths and a certificate reader, with no sign-up.',
     href: '/tools',
     icon: <GridIcon className="h-5 w-5" />,
   },
   {
     title: 'Get the Chrome extension',
-    body: `${site.name} codes on supported supplier stores, copied or filled in one click.`,
+    body: 'Codes surfaced on supported supplier stores, applied in one click.',
     href: '/extension',
     icon: <GlobeIcon className="h-5 w-5" />,
   },
 ];
+
+/** Stated plainly, because the limits of this index matter as much as its contents. */
+const LIMITS: string[] = [
+  'We are not a laboratory. We did not commission the tests we link to.',
+  'We are not a regulator. A listing is an observation, never an accreditation.',
+  'We cannot tell you what is legal where you live.',
+  'We give no medical or protocol advice. Our calculators do arithmetic only.',
+  'We cannot resolve an order. No funds or stock pass through us.',
+];
+
+/** One rhythm for every section opener on this page: eyebrow, heading, optional lede. */
+function SectionHeading({
+  eyebrow,
+  id,
+  children,
+  lede,
+}: {
+  eyebrow: string;
+  id: string;
+  children: React.ReactNode;
+  lede?: string;
+}) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id} className="mt-3 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl">
+        {children}
+      </h2>
+      {lede ? <p className="mt-4 text-sm leading-7 text-muted sm:text-base">{lede}</p> : null}
+    </div>
+  );
+}
 
 export default async function AboutPage() {
   const [seo, suppliers, offers] = await Promise.all([getSeoOverride(PAGE.path), getSuppliers(), getAllOffers()]);
@@ -116,59 +153,53 @@ export default async function AboutPage() {
   ];
   return (
     <div className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
-      </div>
 
       <div className="mx-auto max-w-shell px-4 py-14 sm:pt-16">
         <PageSeo seo={PAGE} />
-        <section className="mx-auto max-w-4xl text-center">
-          <span className="animate-fade-up inline-flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-content shadow-card">
+        <section className="mx-auto max-w-3xl text-center">
+          <span className="animate-fade-up inline-flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-4 py-2 font-mono text-micro font-bold uppercase text-content shadow-card">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             About {site.name}
           </span>
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-[0.95] text-content sm:text-6xl">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 text-4xl font-black leading-[0.95] tracking-tight text-content sm:text-6xl">
             {seo?.h1 ? (
               <AccentedHeading text={seo.h1} />
             ) : (
               <>
-                Compare before you <span className="text-accent">buy.</span>
+                One price that actually <span className="text-accent">compares.</span>
               </>
             )}
           </h1>
-          <p className="animate-fade-up animate-delay-200 mx-auto mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+          <p className="animate-fade-up animate-delay-200 mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
             {site.description}
-          </p>
-          <p className="animate-fade-up animate-delay-300 mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-            {site.tagline} We built {site.name} because comparing peptide pricing across suppliers meant
-            opening a dozen tabs and doing the cost-per-mg math by hand, normalising every listing down
-            to one number lets you see the real comparison in one place.
           </p>
         </section>
 
-        {/* What VerifiedPepList is, beside the live figures that back it up. */}
+        {/* What the site is, beside the live figures that back it up. */}
         <section
           aria-labelledby="what-is-heading"
-          className="animate-fade-up relative mt-14 overflow-hidden rounded-panel border border-line bg-surface-raised p-6 shadow-card sm:p-10"
+          className="animate-fade-up relative mt-16 overflow-hidden rounded-panel border border-line bg-surface-raised p-6 shadow-card sm:mt-20 sm:p-10"
         >
-          <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-5 lg:items-center lg:gap-12">
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:items-center lg:gap-12">
             <div className="lg:col-span-3">
               <p className="eyebrow">The short version</p>
-              <h2 id="what-is-heading" className="mt-3 text-3xl font-black leading-tight text-content sm:text-4xl">
+              <h2 id="what-is-heading" className="mt-3 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl">
                 What is <span className="text-accent">{site.name}</span>?
               </h2>
-              <p className="mt-4 text-base leading-7 text-muted">
-                <strong className="font-bold text-content">{site.name} is an independent peptide price comparison website.</strong>{' '}
-                It lists research peptide suppliers side by side and shows what each one charges per milligram, so
-                researchers can see which supplier is cheapest for a given compound without doing the maths by hand.
+              <p className="mt-5 text-base leading-7 text-muted">
+                <strong className="font-bold text-content">
+                  {site.name} is an independent peptide price comparison index.
+                </strong>{' '}
+                It places research peptide suppliers side by side and shows what each charges per
+                milligram, so you can see who is genuinely cheapest for a given compound.
               </p>
-              <p className="mt-3 text-base leading-7 text-muted">
-                {site.name} also collects the certificates of analysis suppliers publish and the coupon codes they
-                offer, and links every listing straight to the supplier&rsquo;s own product page. {site.name} is not a
-                shop: it sells nothing and ships nothing.
+              <p className="mt-4 text-base leading-7 text-muted">
+                Around each price sit the things that decide whether it is a good one: the published
+                certificates, the code that currently works, the stock status, and when the price was last
+                seen. Every listing links back to the supplier&rsquo;s own page, so you can check our work.
               </p>
             </div>
             <div className="lg:col-span-2">
@@ -194,34 +225,35 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="how-heading" className="mt-14">
-          <div className="text-center">
-            <p className="eyebrow">Three steps</p>
-            <h2 id="how-heading" className="mt-2 text-3xl font-black text-content sm:text-4xl">
-              How {site.name} <span className="text-accent">works</span>
-            </h2>
-          </div>
-          <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <section aria-labelledby="how-heading" className="mt-16 sm:mt-24">
+          <SectionHeading
+            eyebrow="The method"
+            id="how-heading"
+            lede="Four steps, and none of them involve a supplier telling us what to publish."
+          >
+            How {site.name} <span className="text-accent">works</span>
+          </SectionHeading>
+          <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map((step, index) => (
               <li
                 key={step.title}
-                className="tilt-card flex flex-col rounded-card border border-line bg-surface-raised p-6 shadow-card hover:border-accent/40 sm:p-7"
+                className="flex flex-col rounded-card border border-line bg-surface-raised p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift sm:p-7"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-brand text-base font-black text-white shadow-card">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-brand font-mono text-sm font-black text-white shadow-card">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-black text-content">{step.title}</h3>
+                <h3 className="mt-5 text-base font-black leading-snug text-content">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-7 text-muted sm:text-base">
-            Supplier pages on {site.name} are checked by {SUPPLIER_PAGE_AUTHOR.name}. Browse the{' '}
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-7 text-muted">
+            Supplier pages are checked by {SUPPLIER_PAGE_AUTHOR.name}. Start with the{' '}
             <Link href="/supplier" className="font-semibold text-brand hover:underline">
               supplier directory
             </Link>
             , compare{' '}
-            <Link href="/price-checker" className="font-semibold text-brand hover:underline">
+            <Link href="/" className="font-semibold text-brand hover:underline">
               peptide prices per mg
             </Link>{' '}
             or read the{' '}
@@ -232,14 +264,11 @@ export default async function AboutPage() {
           </p>
         </section>
 
-        <section aria-labelledby="explore-heading" className="mt-14">
-          <div className="text-center">
-            <p className="eyebrow">Explore</p>
-            <h2 id="explore-heading" className="mt-2 text-3xl font-black text-content sm:text-4xl">
-              What you can do on <span className="text-accent">{site.name}</span>
-            </h2>
-          </div>
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-labelledby="explore-heading" className="mt-16 sm:mt-24">
+          <SectionHeading eyebrow="Explore" id="explore-heading">
+            What you can do on <span className="text-accent">{site.name}</span>
+          </SectionHeading>
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SITE_AREAS.map((area) => (
               <li key={area.href}>
                 <Link
@@ -262,25 +291,68 @@ export default async function AboutPage() {
           </ul>
         </section>
 
-        <section className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {PRINCIPLES.map((principle) => (
-            <div
-              key={principle.title}
-              className="tilt-card flex flex-col rounded-card border border-line bg-surface-raised p-6 shadow-card hover:border-accent/40 sm:p-7"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-chip bg-accent-tint text-accent-strong shadow-sm">
-                {principle.icon}
-              </span>
-              <h2 className="mt-4 text-lg font-black text-content">{principle.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{principle.body}</p>
-            </div>
-          ))}
+        <section aria-labelledby="principles-heading" className="mt-16 sm:mt-24">
+          <SectionHeading eyebrow="Non-negotiables" id="principles-heading">
+            How we keep this <span className="text-accent">honest</span>
+          </SectionHeading>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {PRINCIPLES.map((principle) => (
+              <div
+                key={principle.title}
+                className="flex flex-col rounded-card border border-line bg-surface-raised p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift sm:p-7"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-chip bg-accent-tint text-accent-strong shadow-sm">
+                  {principle.icon}
+                </span>
+                <h3 className="mt-5 text-lg font-black leading-snug text-content">{principle.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{principle.body}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <section className="mx-auto mt-12 max-w-4xl rounded-panel border border-line bg-surface-raised p-8 text-center shadow-card sm:p-10">
-          <h2 className="text-lg font-black text-content sm:text-xl">Questions, corrections or partnerships?</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-            We read every message. Reach us on the{' '}
+        {/* Stating the limits is part of being trustworthy, not a disclaimer bolted on. */}
+        <section
+          aria-labelledby="limits-heading"
+          className="mt-16 rounded-panel border border-line bg-surface-raised p-6 shadow-card sm:mt-24 sm:p-10"
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-12">
+            <div className="lg:col-span-2">
+              <p className="eyebrow">Being straight with you</p>
+              <h2 id="limits-heading" className="mt-3 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl">
+                What this site <span className="text-accent">cannot</span> do
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted">
+                An index is only useful if you know where its authority ends. Ours ends here.
+              </p>
+              <Link
+                href="/disclaimer"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"
+              >
+                Read the full disclaimers
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
+            {/* A divided list rather than five bordered cards: these are one set of
+                caveats, and five separate boxes read as five separate warnings. */}
+            <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:col-span-3">
+              {LIMITS.map((limit) => (
+                <li key={limit} className="flex items-start gap-3 p-4 text-sm leading-relaxed text-muted">
+                  <span aria-hidden="true" className="mt-2 h-1 w-3 shrink-0 rounded-pill bg-accent" />
+                  {limit}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto mt-16 max-w-3xl rounded-panel border border-line bg-surface-raised p-8 text-center shadow-card sm:mt-20 sm:p-10">
+          <h2 className="text-xl font-black tracking-tight text-content sm:text-2xl">
+            Found something wrong? <span className="text-accent">Tell us.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-muted sm:text-base">
+            A stale price or a missing certificate is a bug, and we treat it like one. Reach a real person
+            on the{' '}
             <Link href="/contact" className="font-semibold text-brand hover:underline">
               contact page
             </Link>{' '}

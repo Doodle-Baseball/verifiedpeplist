@@ -17,9 +17,6 @@ export default async function SalesPage() {
 
   return (
     <div className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-brand/10 blur-[120px]" />
-      </div>
 
       <div className="mx-auto max-w-3xl px-4 py-14">
         <PageSeo seo={PAGE} />

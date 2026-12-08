@@ -8,7 +8,7 @@ domain: 'www.verifiedpeplist.com',
   contactEmail: 'info@verifiedpeplist.com',
   /** Display form; `whatsappUrl` below builds the wa.me link from it. */
   whatsapp: '+1 260 218 1154',
-  tagline: 'Fast, accurate, transparent peptide monitoring for the modern researcher.',
+  tagline: 'Independent peptide price comparison, normalised to cost per mg.',
   description:
     'Compare peptide prices across verified suppliers, normalised to cost per mg, with lab-verified COAs and current discount codes.',
 } as const;
@@ -66,7 +66,6 @@ export const footerNav: readonly { heading: string; links: readonly NavChild[] }
     links: [
       { label: 'Peptides', href: '/' },
       { label: 'Suppliers', href: '/supplier' },
-      { label: 'Price Checker', href: '/price-checker' },
       { label: 'Supplier Listing', href: '/supplier-listing' },
       { label: 'Guides', href: '/guide' },
     ],
@@ -94,7 +93,6 @@ export const footerNav: readonly { heading: string; links: readonly NavChild[] }
     links: [
       { label: 'Disclaimer', href: '/disclaimer' },
       { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Extension Privacy', href: '/extension/privacy' },
       { label: 'Terms of Service', href: '/terms' },
     ],
   },
@@ -102,7 +100,15 @@ export const footerNav: readonly { heading: string; links: readonly NavChild[] }
 
 /** Shown site-wide above the fold. Research-use-only posture is non-negotiable. */
 export const RESEARCH_USE_NOTICE =
-  'Research Use Only. Products listed are not for human or animal consumption. Statements have not been evaluated by the FDA.';
+  'Research Use Only. Products indexed here are for laboratory research only, not for human or animal consumption. No statement has been evaluated by the FDA.';
+
+/**
+ * The same notice condensed for the standing band under the footer, where the
+ * full sentence ran to three lines. The long form above stays on tool and
+ * product pages, which need the FDA wording in full.
+ */
+export const RESEARCH_USE_NOTICE_SHORT =
+  'For laboratory research only, not for human or animal consumption.';
 
 /** Who checks the supplier pages, shown as "Last checked <date> by …" under each supplier's name. */
 export const SUPPLIER_PAGE_AUTHOR = { name: 'Adam Dan', href: '/about' } as const;

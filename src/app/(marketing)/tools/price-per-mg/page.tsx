@@ -37,9 +37,6 @@ export default async function PricePerMgToolPage() {
   const seo = await getSeoOverride(PAGE.path);
   return (
     <div className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
-      </div>
 
       <div className="mx-auto max-w-shell px-4 pt-14">
         <PageSeo seo={PAGE} />

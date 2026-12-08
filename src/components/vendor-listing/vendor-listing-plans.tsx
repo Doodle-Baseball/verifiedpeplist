@@ -18,11 +18,11 @@ export function VendorListingPlans() {
       <div className="relative grid gap-10 lg:grid-cols-5 lg:items-center lg:gap-12">
         <div className="lg:col-span-3">
           <h2 id="plans-heading" className="text-2xl font-extrabold leading-tight tracking-tight text-content sm:text-4xl">
-            What your <span className="text-accent">${amount}</span> listing includes
+Everything the <span className="text-accent">${amount}</span> covers
           </h2>
           <p className="mt-3 flex items-start gap-2.5 text-sm font-semibold text-accent-strong">
             <GlobeIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            Every brand listed on VerifiedPepList receives a backlink to its website.
+Every listed brand gets a followable link to its own storefront.
           </p>
           <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {plan.features.map((feature) => (

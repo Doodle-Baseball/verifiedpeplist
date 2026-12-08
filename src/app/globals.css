@@ -114,10 +114,6 @@
     @apply bg-surface font-sans text-content antialiased;
     font-size: 1.08rem;
     line-height: 1.5;
-    /* Subtle dot texture on the page ground, showing in the gutters around the
-       white cards — the reference site's signature background. */
-    background-image: radial-gradient(rgb(var(--dot)) 1px, transparent 1.3px);
-    background-size: 22px 22px;
   }
 
   h1, h2, h3, h4, h5, h6 {

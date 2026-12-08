@@ -28,9 +28,6 @@ export function PatternBackdrop({
       {dots ? <div className="dot-grid absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask }} /> : null}
       {/* Positioning and drift live on separate elements: the drift animation
           sets `transform`, which would otherwise wipe out the centring. */}
-      <div className="absolute left-1/2 top-0 -translate-x-1/2">
-        <div className="animate-drift h-[28rem] w-[60rem] rounded-full bg-accent/10 blur-[120px]" />
-      </div>
       <div className="absolute -right-24 top-24">
       </div>
       <div className="absolute -left-24 top-0">

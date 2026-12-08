@@ -36,6 +36,9 @@ const nextConfig = {
       // The "What is VerifiedPepList?" guide was removed; its ground is covered
       // by the About page, so inbound links land there instead of on a 404.
       { source: '/guide/what-is-peplookup', destination: '/about', statusCode: 301 },
+      // The Price Checker page was removed; the home page is the site's compound
+      // index, so inbound links and bookmarks land there instead of on a 404.
+      { source: '/price-checker', destination: '/', statusCode: 301 },
       // Retired supplier and coupon pages, sent to their section listings.
       { source: '/supplier/crystal-peptides', destination: '/supplier', statusCode: 301 },
       { source: '/supplier/refined-bio-labs', destination: '/supplier', statusCode: 301 },

@@ -294,10 +294,10 @@ export function SeoEditDialog({ entry, onClose }: { entry: SeoEntry; onClose: ()
                   <span className="min-w-0">
                     <span className="block text-sm font-bold text-content">Search engine indexing</span>
                     <span className="mt-0.5 block text-xs font-semibold text-danger group-has-[:checked]:hidden">
-                      Noindex &mdash; this page asks search engines not to list it
+                      Noindex: this page asks search engines not to list it
                     </span>
                     <span className="mt-0.5 hidden text-xs font-semibold text-ok group-has-[:checked]:block">
-                      Index &mdash; search engines may list this page
+                      Index: search engines may list this page
                     </span>
                   </span>
                   <span

@@ -5,16 +5,16 @@ export function ListingHowItWorks() {
   const price = formatPlanPrice(vendorListingPlan(LISTED_PLAN_ID));
   const steps = [
     {
-      title: 'Tell us about your brand',
-      body: 'Your website, affiliate sign-up link, COA page, and the commission and customer discount you offer.',
+      title: 'Send us your brand details',
+      body: 'Your storefront, your affiliate sign-up link, where your COAs live, and the commission and customer discount you offer. Five minutes, one form.',
     },
     {
-      title: `Send ${price} by Bitcoin or PayPal`,
-      body: 'We show you exactly where to send it. Upload a screenshot of the payment when it’s done.',
+      title: `Pay ${price} by Bitcoin or PayPal`,
+      body: 'We show you exactly where to send it, then you upload a screenshot of the payment. No invoicing back-and-forth and no card details.',
     },
     {
-      title: 'We confirm and go live',
-      body: 'Our team verifies the payment, then publishes your listing within one business day.',
+      title: 'We verify, then you are live',
+      body: 'We confirm the payment, check your links resolve and your COAs load, and publish the listing within one business day.',
     },
   ];
 
@@ -23,6 +23,9 @@ export function ListingHowItWorks() {
       <h2 data-reveal id="how-heading" className="text-center text-2xl font-black tracking-tight text-content sm:text-4xl">
         How it works
       </h2>
+      <p data-reveal className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-muted sm:text-base">
+        Three steps, no sales call, and nothing to cancel later.
+      </p>
       <ol className="mt-10 grid gap-12 md:grid-cols-3 md:gap-0">
         {steps.map((step, index) => (
           <li key={step.title} data-reveal data-reveal-delay={index * 150} className="group relative px-3 text-center">

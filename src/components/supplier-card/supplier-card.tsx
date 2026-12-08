@@ -110,9 +110,9 @@ export function SupplierCard({ supplier, productCount }: { supplier: Supplier; p
             {supplier.isFeatured ? (
               <span
                 title={`Featured supplier: an editorial pick by ${site.name}. It does not change prices or price-per-mg rankings.`}
-                className="inline-flex items-center gap-1 rounded-pill border border-coupon bg-coupon px-2.5 py-1 text-micro font-black uppercase tracking-wide text-coupon-ink shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-pill border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-3 py-1 text-micro font-black uppercase tracking-wider text-white shadow-[0_2px_6px_-1px_rgb(var(--accent-strong)/0.55)]"
               >
-                <StarIcon className="h-3 w-3 fill-current text-coupon-ink" />
+                <StarIcon className="h-3 w-3 fill-current text-coupon drop-shadow-sm" />
                 Featured
               </span>
             ) : null}

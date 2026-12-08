@@ -83,34 +83,34 @@ export function ListingJourney() {
       <div data-reveal className="text-center">
         <p className="eyebrow text-accent">How {site.name} works</p>
         <h2 id="journey-heading" className="mx-auto mt-3 max-w-2xl text-xl font-bold leading-snug tracking-tight text-content sm:text-3xl">
-          Help Researchers <span className="text-accent">Discover and Compare</span> Your Brand
+          Be there at the moment they <span className="text-accent">pick a supplier</span>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Researchers compare suppliers by looking at{' '}
-          <span className="font-semibold text-content">product details, prices, laboratory reports, and company information</span>.
-          A {site.name} listing puts your brand alongside these details, helping visitors{' '}
-          <span className="font-semibold text-accent">discover your products</span> and{' '}
-          <span className="font-semibold text-accent">visit your website directly</span>.
+          Nobody buys a peptide from a banner. They buy after weighing{' '}
+          <span className="font-semibold text-content">cost per mg, vial size, published certificates and whether the company looks real</span>.
+          A {site.name} listing puts your brand inside that comparison, so you are{' '}
+          <span className="font-semibold text-accent">found while the decision is being made</span> rather than{' '}
+          <span className="font-semibold text-accent">advertised at afterwards</span>.
         </p>
       </div>
 
       <ol className="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
         <JourneyCard
           step={1}
-          title="A buyer compares suppliers"
-          body="They look for the best cost per mg on a compound, and for suppliers with published COAs."
+          title="A buyer opens the comparison"
+          body="They have a compound in mind and one question: who is genuinely cheapest per mg, and has anyone published a certificate for it."
           art={<SearchArt />}
         />
         <JourneyCard
           step={2}
           title={`They find your brand on ${site.name}`}
-          body="Your products sit in the comparison next to other suppliers, linked to your brand page and COAs."
+          body="Your pricing appears on the same row as everyone else, linked to your brand page and whatever certificates you have published."
           art={<ProfileArt />}
         />
         <JourneyCard
           step={3}
-          title="They click through to you"
-          body="Your backlink sends them straight to your website, ready to buy."
+          title="They leave for your store"
+          body="Your link takes them straight to your storefront, already convinced on price, with no further comparison to do."
           art={<ClickArt />}
         />
       </ol>
@@ -120,11 +120,12 @@ export function ListingJourney() {
           <StarIcon className="h-6 w-6" />
         </span>
         <div>
-          <h3 className="text-base font-bold text-content">We compare your brand honestly</h3>
+          <h3 className="text-base font-bold text-content">We will compare you honestly, including when it stings</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            Paying gets you listed, not a better position. Prices are compared by cost per mg exactly as published,
-            and rankings are by price and quality, never by payment. That honesty is why readers trust what they
-            click.
+            Paying gets you listed. It does not get you a better position, a softer write-up, or a figure quietly
+            left out. Prices are compared on cost per mg exactly as you publish them, and rank follows price and
+            quality alone. That rule is the only reason a reader trusts the link they are about to click, which
+            makes it worth more to you than a favour would be.
           </p>
         </div>
       </div>

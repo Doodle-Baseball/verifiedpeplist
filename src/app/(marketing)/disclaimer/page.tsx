@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { site } from '@/config/site';
 import { staticSeoPage } from '@/config/seo-pages';
 import { PageSeo } from '@/components/seo/page-seo';
@@ -12,118 +13,80 @@ export async function generateMetadata(): Promise<Metadata> {
   return withSeo(PAGE.path, pageMetadata(PAGE));
 }
 
+const LINK_CLASS = 'font-semibold text-brand hover:underline';
+
 const SECTIONS: LegalSection[] = [
   {
     id: 'research-use-only',
     heading: 'Research use only',
     body: (
-      <>
-        <p>
-          Every product referenced on {site.name} is represented as intended for laboratory research use
-          only, and not for human or animal consumption. Statements on this site have not been evaluated
-          by the U.S. Food and Drug Administration (FDA), and nothing here is intended to diagnose, treat,
-          cure or prevent any disease.
-        </p>
-        <p>
-          {site.name} is a price comparison tool. We do not manufacture, compound, formulate, package,
-          label, sell, or ship any chemical substance. We aggregate publicly listed pricing and supplier
-          information for research purposes only. Any transaction for a listed product occurs directly
-          between the buyer and the third-party supplier; {site.name} is not a party to that transaction.
-        </p>
-      </>
+      <p>
+        Every compound referenced on {site.name} is intended for laboratory research use only, never for
+        human or animal consumption. Nothing here is a food, supplement, cosmetic or drug, and no statement
+        on this site has been evaluated by the FDA. This site is for people aged 21 or over working in a
+        research, professional or educational capacity.
+      </p>
+    ),
+  },
+  {
+    id: 'we-do-not-sell',
+    heading: 'We index prices, we do not sell',
+    body: (
+      <p>
+        {site.name} manufactures, stocks, ships and sells nothing. We read prices suppliers publish on their
+        own storefronts and convert them to a common unit. Every purchase is a contract between you and that
+        supplier, so payments, delivery, returns and disputes are matters for them, not us.
+      </p>
     ),
   },
   {
     id: 'not-advice',
-    heading: 'Not medical or scientific advice',
+    heading: 'Not medical or legal advice',
     body: (
       <p>
-        Content on this site, including calculators, comparisons and supplier profiles, is for general
-        informational purposes only. It is not medical advice, healthcare guidance, diagnosis, treatment,
-        or laboratory protocol guidance, and should not be treated as a substitute for consulting a
-        qualified professional.
-      </p>
-    ),
-  },
-  {
-    id: 'acknowledgement',
-    heading: 'Research use acknowledgement',
-    body: (
-      <>
-        <p>By using this site, you acknowledge and agree that:</p>
-        <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">
-          <li>Referenced products are for laboratory research purposes only, not for human or animal consumption.</li>
-          <li>Statements on this site have not been evaluated by the FDA and are not medical advice.</li>
-          <li>Referenced products are not intended as a food, drug, cosmetic or other household item.</li>
-          <li>You are solely responsible for complying with the laws and regulations of your jurisdiction.</li>
-          <li>Your use of this site is governed by our Terms of Service.</li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: 'no-sales',
-    heading: 'We do not sell products',
-    body: (
-      <p>
-        {site.name} does not manufacture, distribute, sell, or ship any peptide or related product. We are
-        a comparison and information tool only. Every purchase is made directly with a third-party
-        supplier, and we are not a party to that transaction, which means we do not process payments,
-        handle shipping or fulfilment, or manage returns, refunds or disputes for any listed supplier.
-      </p>
-    ),
-  },
-  {
-    id: 'affiliate-disclosure',
-    heading: 'Affiliate disclosure (FTC compliance)',
-    body: (
-      <>
-        <p>
-          {site.name} participates in affiliate programmes and may earn a commission when a visitor clicks
-          a listed link or completes a purchase with a supplier. This commission is paid by the supplier
-          and never changes the price a buyer pays.
-        </p>
-        <p>
-          Ranking on this site is by price and verification data, never by commission rate. If that policy
-          ever changes, it will be disclosed on the relevant page. This disclosure is provided in
-          accordance with FTC guidance on affiliate compensation.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'third-party',
-    heading: 'Third-party responsibility',
-    body: (
-      <p>
-        Product descriptions, pricing, availability and claims are supplied by independent third-party
-        suppliers. {site.name} makes no representation or warranty regarding product quality, purity or
-        safety; the accuracy of a supplier&rsquo;s claims; a supplier&rsquo;s compliance with applicable
-        law; or shipping practices and timelines. Any dispute concerning a purchase should be directed to
-        the supplier, not to {site.name}.
-      </p>
-    ),
-  },
-  {
-    id: 'no-endorsement',
-    heading: 'No endorsement',
-    body: (
-      <p>
-        Listing or ranking a supplier or product does not constitute an endorsement, certification, or
-        guarantee of efficacy, legitimacy, or regulatory compliance. Comparisons reflect the data
-        available to us and may not capture every factor relevant to a purchasing decision.
+        Comparisons, guides and calculator output are general information only. They are not medical,
+        clinical or laboratory guidance, and not legal advice on what you may lawfully obtain or possess.
+        Our calculators perform arithmetic on figures you supply; verify any result independently before
+        relying on it.
       </p>
     ),
   },
   {
     id: 'accuracy',
-    heading: 'Accuracy of information',
+    heading: 'Prices are observations, not offers',
     body: (
       <p>
-        We make reasonable efforts to keep pricing and product information current: every price on this
-        site carries the time it was last observed. Prices can change without notice, stock can vary, and
-        listings may contain errors or omissions. We do not guarantee the completeness, reliability, or
-        timeliness of anything displayed.
+        Each price records what a supplier published at the moment we read it, shown with that timestamp.
+        Prices change without notice and listings can contain errors, so we do not warrant that anything
+        here is complete or current. Always confirm on the supplier&rsquo;s own site before you buy, and{' '}
+        <Link href="/contact" className={LINK_CLASS}>
+          tell us
+        </Link>{' '}
+        if you spot something wrong.
+      </p>
+    ),
+  },
+  {
+    id: 'affiliate-disclosure',
+    heading: 'Affiliate disclosure',
+    body: (
+      <p>
+        Some outbound links are affiliate links, and we may earn a commission when one is used. The supplier
+        pays it from its own margin, so it never increases your price. Ranking follows cost per milligram
+        and verification data alone: it is never sold and never influenced by commission. This disclosure is
+        made in line with FTC guidance.
+      </p>
+    ),
+  },
+  {
+    id: 'third-party',
+    heading: 'Suppliers and certificates',
+    body: (
+      <p>
+        Product claims, specifications and certificates of analysis originate with independent suppliers and
+        laboratories. We reproduce them; we did not commission the testing and cannot vouch for purity,
+        safety or regulatory compliance. A listing is not an endorsement, and determining what is lawful
+        where you live is your responsibility.
       </p>
     ),
   },
@@ -131,50 +94,33 @@ const SECTIONS: LegalSection[] = [
     id: 'liability',
     heading: 'Limitation of liability',
     body: (
-      <>
-        <p>
-          To the fullest extent permitted by law, {site.name} and its operators are not liable for any
-          direct, indirect, incidental, consequential, special or punitive damages arising from the use or
-          misuse of a product purchased through a listed supplier, from inaccuracies or omissions in our
-          content, or from reliance on information presented on this site. Use of this site is at your own
-          risk.
-        </p>
-        <p>
-          All content and services are provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo;
-          without warranties of any kind, express or implied, including implied warranties of
-          merchantability, fitness for a particular purpose, and non-infringement.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'indemnification',
-    heading: 'Indemnification',
-    body: (
       <p>
-        You agree to indemnify and hold harmless {site.name} and its operators from claims, damages, or
-        liabilities arising from your use of the site, your purchase or use of a third-party product, or
-        your violation of applicable law or these terms.
-      </p>
-    ),
-  },
-  {
-    id: 'age-restriction',
-    heading: 'Age restriction',
-    body: (
-      <p>
-        This site is intended for use by individuals 21 years of age or older. By using it, you confirm
-        that you meet this requirement. If you are under 21, you may not use this platform.
+        This site is provided &ldquo;as is&rdquo;, without warranty of any kind. To the fullest extent the
+        law allows, {site.name} and its operators accept no liability for loss arising from your use of the
+        site, from any product obtained through a listed supplier, or from reliance on a price, certificate
+        or calculation shown here. Use of this site is at your own risk.
       </p>
     ),
   },
   {
     id: 'changes',
-    heading: 'Changes to this page',
+    heading: 'Changes and contact',
     body: (
       <p>
-        We may update this page at any time without prior notice. Continued use of the site after a change
-        constitutes acceptance of the revised terms.
+        We may revise this page as the site or the law changes; the date above shows the current version.
+        Read it alongside our{' '}
+        <Link href="/terms" className={LINK_CLASS}>
+          Terms of Service
+        </Link>{' '}
+        and{' '}
+        <Link href="/privacy" className={LINK_CLASS}>
+          Privacy Policy
+        </Link>
+        . Questions go to{' '}
+        <a href={`mailto:${site.contactEmail}`} className={LINK_CLASS}>
+          {site.contactEmail}
+        </a>
+        .
       </p>
     ),
   },
@@ -187,13 +133,13 @@ export default async function DisclaimerPage() {
       structuredData={<PageSeo seo={PAGE} />}
       eyebrow="Legal"
       title={seo?.h1 || 'Legal Disclaimers'}
-      updated="September 2026"
+      updated="December 2026"
       sections={SECTIONS}
       intro={
         <p>
-          {site.name} is an informational price-comparison platform. This page explains what the site is,
-          what it is not, and the terms under which it may be used. It applies to every page on{' '}
-          {site.domain}.
+          {site.name} indexes peptide prices; it does not sell peptides. This page sets out what that means
+          for you: where our numbers come from, how we make money, and where our responsibility ends. It
+          applies to every page on {site.domain}.
         </p>
       }
     />

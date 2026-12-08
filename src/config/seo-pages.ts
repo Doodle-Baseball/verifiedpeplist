@@ -24,14 +24,6 @@ export const STATIC_SEO_PAGES = [
     h1: 'Peptide Pricing Comparison.',
   },
   {
-    path: '/price-checker',
-    name: 'Price Checker',
-    group: 'Main pages',
-    title: `Price Checker | ${site.name}`,
-    description: `Check live per-mg peptide pricing across every verified ${site.name} supplier, with search, filters and side-by-side comparison.`,
-    h1: 'Price Checker.',
-  },
-  {
     path: '/supplier',
     name: 'Suppliers directory',
     group: 'Main pages',
