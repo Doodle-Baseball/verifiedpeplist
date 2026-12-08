@@ -10,7 +10,6 @@ import {
   type QuickSearchTerm,
 } from '@/components/lab-reports/lab-reports-explorer';
 import { DocumentIcon, FlaskIcon } from '@/components/icons/icons';
-import { site } from '@/config/site';
 import { staticSeoPage } from '@/config/seo-pages';
 import { pageMetadata } from '@/lib/seo-defaults';
 import { getSeoOverride, withSeo } from '@/lib/seo';
@@ -32,15 +31,6 @@ const FORM_LABELS: Record<ProductForm, string> = {
   pen: 'Pen',
   serum: 'Serum',
 };
-
-/** "What a Peptide COA Usually Shows": general COA anatomy, not claims about any listing. */
-const COA_CONTENTS: readonly { label: string; detail: string }[] = [
-  { label: 'Identity', detail: 'confirms the compound, usually by mass spectrometry (MS).' },
-  { label: 'Purity', detail: 'the percentage reported by HPLC, with the method named.' },
-  { label: 'Batch or lot number', detail: 'should match the vial you receive.' },
-  { label: 'Test date and lab', detail: 'who ran it and when.' },
-  { label: 'Extras (sometimes)', detail: 'endotoxin, sterility or heavy metals.' },
-];
 
 export default async function LabReportsPage({
   searchParams,
@@ -139,7 +129,7 @@ export default async function LabReportsPage({
       <section className="mx-auto max-w-2xl text-center">
         <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand">
           <span aria-hidden="true" className="h-px w-8 bg-brand/40" />
-          Laboratory Verification
+          Lab Reports &amp; COAs
           <span aria-hidden="true" className="h-px w-8 bg-brand/40" />
         </p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-content sm:text-5xl">
@@ -152,8 +142,8 @@ export default async function LabReportsPage({
           )}
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-sm text-muted sm:text-base">
-          Peptide COAs and lab reports published by suppliers, covering purity, HPLC and identity testing, with links
-          to each original document.
+          Browse peptide lab reports &amp; COAs from {vendorGroups.length.toLocaleString('en-US')} suppliers, covering HPLC purity, mass spec identity and
+          batch numbers, each linked to the original document.
         </p>
 
         {mostRecentTestedAt ? (
@@ -177,44 +167,13 @@ export default async function LabReportsPage({
 
       <section className="mt-10 rounded-panel border border-line bg-surface-raised p-5 shadow-card sm:p-8">
         <h2 className="text-lg font-black text-content sm:text-xl">
-          Where These Peptide COAs <span className="text-brand">Come From</span>
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-          Each peptide COA below links to a certificate of analysis published by the supplier, or produced by a
-          third-party lab on their behalf. Where a supplier has not published one, the listing shows &ldquo;Report
-          Pending&rdquo;. {site.name} does not run tests or rehost documents, so you always read the original. A
-          report appearing here only means the supplier made it accessible. We have not verified its claims.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-panel border border-line bg-surface-raised p-5 shadow-card sm:p-8">
-        <h2 className="text-lg font-black text-content sm:text-xl">
-          What a Peptide COA <span className="text-brand">Usually Shows</span>
-        </h2>
-        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted sm:text-base">
-          {COA_CONTENTS.map(({ label, detail }) => (
-            <li key={label} className="flex gap-2">
-              <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-              <span>
-                <strong className="font-bold text-content">{label}:</strong> {detail}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-          A COA describes one batch at one point in time. It is one input, not proof. Research use only.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-panel border border-line bg-surface-raised p-5 shadow-card sm:p-8">
-        <h2 className="text-lg font-black text-content sm:text-xl">
           How to Read a <span className="text-brand">Peptide COA</span>
         </h2>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            A peptide COA can look intimidating on first read. Our free COA Reader explains each field, including
-            HPLC purity, mass spec results, batch number and test date, and points out common red flags such as
-            missing batch numbers or no chromatogram.
+            Peptide lab reports can look technical at first. Our free COA Reader walks through each field,
+            including HPLC purity, mass spec results, batch number and test date, and flags common warning signs
+            such as missing lot numbers, no lab name or no chromatogram.
           </p>
           <Link
             href="/tools/coa-reader"

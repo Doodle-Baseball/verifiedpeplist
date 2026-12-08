@@ -30,7 +30,7 @@ export const STATIC_SEO_PAGES = [
     title: `Peptide Suppliers Directory | Verified & Compared | ${site.name}`,
     description:
       'Browse verified peptide suppliers and compare trust ratings, lab grades, shipping, payment methods and discount codes.',
-    h1: 'Research Peptide Suppliers Directory',
+    h1: 'Peptide Suppliers Directory',
   },
   {
     path: '/coas',
@@ -55,7 +55,7 @@ export const STATIC_SEO_PAGES = [
     group: 'Main pages',
     title: `Watchlist | Your Saved Suppliers & Compounds | ${site.name}`,
     description: 'Suppliers and compounds you have saved for quick access, stored privately on this device.',
-    h1: 'Your Watchlist',
+    h1: 'Your Peptide Watchlist',
   },
   {
     path: '/tools',
@@ -117,14 +117,6 @@ export const STATIC_SEO_PAGES = [
     title: `Contact Us | ${site.name}`,
     description: `Send a question, correction or partnership enquiry to the ${site.name} team.`,
     h1: 'Contact Us',
-  },
-  {
-    path: '/faqs',
-    name: 'FAQs',
-    group: 'Company',
-    title: `Frequently Asked Questions | ${site.name}`,
-    description: `Answers to common questions about how ${site.name} compares peptide prices, what supplier profiles show, research-use rules and how your watchlist is stored.`,
-    h1: 'Frequently asked questions.',
   },
   {
     path: '/disclaimer',

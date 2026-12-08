@@ -130,13 +130,13 @@ export default async function SuppliersPage({
               seo.h1
             ) : (
               <>
-                Research Peptide <span className="block text-accent">Suppliers Directory</span>
+                Peptide <span className="block text-accent">Suppliers Directory</span>
               </>
             )}
           </h1>
           <p className="animate-fade-up animate-delay-200 mx-auto mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            Compare {suppliers.length.toLocaleString('en-US')} research peptide suppliers by price per mg, COA links, shipping, payment options and coupon
-            codes in one directory.
+            Compare {suppliers.length.toLocaleString('en-US')} research peptide suppliers side by side: cost per mg, published COAs, shipping speed,
+            payment methods and active coupon codes, all in one list.
           </p>
 
           <dl
