@@ -125,12 +125,18 @@ export default async function SuppliersPage({
             Supplier directory
           </span>
 
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-[0.95] text-content sm:text-6xl">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-none tracking-tight text-content sm:text-6xl lg:text-7xl">
             {seo?.h1 ? (
               seo.h1
             ) : (
               <>
-                Peptide <span className="block text-accent">Suppliers Directory</span>
+                {/* Two weights, one heading. "Peptide" is the category and sits
+                    back; "Suppliers Directory" is what the page actually is, so
+                    it carries the size and the brand gradient. */}
+                <span className="block font-extrabold text-muted">Peptide</span>
+                <span className="mt-1 block bg-gradient-to-br from-accent via-brand-strong to-accent bg-clip-text text-transparent">
+                  Suppliers Directory
+                </span>
               </>
             )}
           </h1>

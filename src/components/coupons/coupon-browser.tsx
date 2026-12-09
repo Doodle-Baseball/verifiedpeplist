@@ -3,15 +3,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { Supplier } from '@/lib/schema';
-import { supplierGoPath } from '@/lib/go-links';
-import { ArrowRightIcon, CheckIcon, ChevronDownIcon, CopyIcon, ExternalIcon, SearchIcon } from '@/components/icons/icons';
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, CopyIcon, ExternalIcon, SearchIcon, TagIcon } from '@/components/icons/icons';
 import { compareCouponVendors, DEFAULT_COUPON_SORT, type CouponSortKey } from '@/components/coupons/coupon-sort';
+import { couponCardSummary } from '@/components/coupons/coupon-card-summary';
 
 /** Every supplier shown here is guaranteed by the page to carry a coupon. */
 export type CouponVendor = Supplier & {
   coupon: NonNullable<Supplier['coupon']>;
   /** Live listings this vendor has in the offers table, used as a catalogue-size signal. */
   listingCount: number;
+  /** Of those listings, how many carry a COA or lab report we can open. */
+  coaCount: number;
 };
 
 /** Coupon cards shown at first and added by each "Load more", 7 rows of the 3-column grid. */
@@ -126,7 +128,7 @@ export function CouponBrowser({
           ) : null}
         </div>
 
-        <div className="flex shrink-0 gap-1 rounded-pill border border-line bg-surface p-1">
+        <div className="flex shrink-0 gap-1 rounded-pill border border-line bg-surface-sunken p-1 shadow-card">
           {SORTS.map((option) => (
             <button
               key={option.key}
@@ -158,7 +160,10 @@ export function CouponBrowser({
         </p>
       ) : (
         <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.slice(0, visible).map((vendor) => (
+          {filtered.slice(0, visible).map((vendor) => {
+            const summary = couponCardSummary({ ...vendor, percentOff: vendor.coupon.percentOff });
+
+            return (
             <li
               key={vendor.slug}
               // card-3d rather than a flat translate, so a coupon card lifts
@@ -166,18 +171,22 @@ export function CouponBrowser({
               className="card-3d flex flex-col rounded-card border border-coupon/50 bg-surface-raised p-6 hover:border-coupon"
             >
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-xl font-black leading-tight text-content">
+                <h2 className="min-w-0 text-xl font-black leading-tight text-content">
                   <Link href={`/supplier/${vendor.slug}`} className="transition-colors hover:text-brand">
                     {vendor.name}
                   </Link>
                 </h2>
-                <span className="shrink-0 rounded-pill bg-coupon px-3 py-1 text-xs font-bold text-coupon-ink">
+                {/* Same gold-edged green fill as the Featured badge and the
+                    coupon row on supplier cards, so a discount reads the same
+                    way wherever the site shows one. */}
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-pill border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-3 py-1 text-micro font-black uppercase tracking-wider text-white shadow-card">
+                  <TagIcon className="h-3 w-3 shrink-0 text-coupon drop-shadow-sm" />
                   {vendor.coupon.percentOff}% Off Sitewide
                 </span>
               </div>
 
-              {vendor.description ? (
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{vendor.description}</p>
+              {summary ? (
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{summary}</p>
               ) : null}
 
               <div className="mt-5">
@@ -185,8 +194,12 @@ export function CouponBrowser({
               </div>
 
               <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                {/* Direct affiliate link rather than the tracked /go hop, as
+                    asked. The trade-off is that recordAffiliateClick never
+                    fires for this button, so these clicks no longer appear in
+                    the admin's website-vs-extension counts. */}
                 <a
-                  href={supplierGoPath(vendor.slug, 'website')}
+                  href={vendor.affiliateUrl}
                   target="_blank"
                   rel="nofollow sponsored noopener noreferrer"
                   className="btn-3d inline-flex items-center gap-2 rounded-chip bg-brand px-5 py-2.5 text-sm font-bold text-white"
@@ -203,7 +216,8 @@ export function CouponBrowser({
                 </Link>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
 

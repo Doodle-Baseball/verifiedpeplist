@@ -33,19 +33,22 @@ export function CouponCopyRow({ percentOff, code }: { percentOff: number; code: 
       type="button"
       onClick={copy}
       aria-label={copied ? `Copied coupon code ${code}` : `Copy coupon code ${code}`}
-      className="flex w-full items-center gap-2.5 rounded-chip border border-coupon bg-coupon-soft px-3 py-2.5 text-left transition-colors hover:bg-coupon"
+      // Same gold-edged green fill as the Featured / Recommended Supplier badge,
+      // so the coupon row reads as part of that promoted family instead of a
+      // separate gold strip.
+      className="flex w-full items-center gap-2.5 rounded-chip border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-3 py-2.5 text-left shadow-card transition-colors hover:from-accent-strong hover:to-accent-strong"
     >
       {copied ? (
-        <CheckIcon className="h-4 w-4 shrink-0 text-coupon-ink" />
+        <CheckIcon className="h-4 w-4 shrink-0 text-coupon drop-shadow-sm" />
       ) : (
-        <TagIcon className="h-4 w-4 shrink-0 text-coupon-ink" />
+        <TagIcon className="h-4 w-4 shrink-0 text-coupon drop-shadow-sm" />
       )}
-      <p className="min-w-0 flex-1 truncate text-xs font-bold uppercase text-coupon-ink" aria-live="polite">
+      <p className="min-w-0 flex-1 truncate text-xs font-black uppercase tracking-wider text-white" aria-live="polite">
         {copied ? 'Copied!' : `${percentOff}% off with coupon`}
       </p>
       {/* The copy mark sits on the code itself: the whole row is the control,
           but without this nothing told the reader the code was copyable. */}
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-chip border border-coupon bg-surface-raised px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-coupon-ink">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-chip border border-coupon bg-surface-raised px-2.5 py-1 text-xs font-black uppercase tracking-wide text-coupon-ink">
         {code}
         {copied ? (
           <CheckIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
