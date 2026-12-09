@@ -229,7 +229,7 @@ export default async function AdminGuidesPage({
                           <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt)}</time>
                         </td>
                         <td className="px-5 py-4 text-content">
-                          {guide.updatedAt ? <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time> : '—'}
+                          {guide.updatedAt ? <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time> : 'Not set'}
                         </td>
                         <td className="px-5 py-4">
                           <div className="flex flex-wrap items-start justify-end gap-2">

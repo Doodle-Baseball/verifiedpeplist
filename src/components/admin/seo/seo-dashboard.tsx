@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { setPageRobotsIndexAction, setPagesRobotsIndexAction } from '@/app/admin/(dashboard)/seo/actions';
+import { setPageRobotsIndexAction } from '@/app/admin/(dashboard)/seo/actions';
 import { useRouter } from 'next/navigation';
 import type { SeoEntry, SeoPageKind } from '@/lib/admin/seo';
 import { effectiveSeo, type EffectiveSeo } from '@/lib/seo-status';
@@ -140,10 +140,6 @@ export function SeoDashboard({ entries, setupError }: { entries: SeoEntry[]; set
           <p className="text-sm text-muted">
             {filtered.length} page{filtered.length === 1 ? '' : 's'}
           </p>
-          <BulkRobotsButton
-            paths={filtered.map((row) => row.entry.path)}
-            disabled={Boolean(setupError)}
-          />
         </div>
 
         {pageRows.length === 0 ? (
@@ -253,80 +249,6 @@ function SeoCard({ row, onEdit, disabled }: { row: Row; onEdit: () => void; disa
         </button>
       </div>
     </li>
-  );
-}
-
-/**
- * Sets every page currently listed to noindex in one write. Two steps rather
- * than one: this rewrites the stored tag for up to a few hundred pages, and a
- * stray click should not be able to do that.
- */
-function BulkRobotsButton({ paths, disabled }: { paths: readonly string[]; disabled: boolean }) {
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
-  const [confirming, setConfirming] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  function apply() {
-    setError(null);
-    setResult(null);
-    startTransition(async () => {
-      const outcome = await setPagesRobotsIndexAction(paths, false);
-      setConfirming(false);
-      if (outcome.error) {
-        setError(outcome.error);
-        return;
-      }
-      setResult(`${outcome.updated} page${outcome.updated === 1 ? '' : 's'} set to noindex`);
-      router.refresh();
-    });
-  }
-
-  if (paths.length === 0) return null;
-
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      {result ? <span className="text-xs font-semibold text-ok">{result}</span> : null}
-      {error ? (
-        <span role="alert" className="text-xs font-semibold text-danger">
-          {error}
-        </span>
-      ) : null}
-
-      {confirming ? (
-        <>
-          <span className="text-xs font-semibold text-content">
-            Set all {paths.length} to noindex?
-          </span>
-          <button
-            type="button"
-            onClick={apply}
-            disabled={pending}
-            className="rounded-chip bg-danger px-3 py-1.5 text-xs font-bold text-surface transition-colors duration-150 hover:opacity-90 disabled:opacity-50"
-          >
-            {pending ? 'Saving' : 'Yes, set noindex'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setConfirming(false)}
-            disabled={pending}
-            className="rounded-chip border border-line bg-surface px-3 py-1.5 text-xs font-bold text-content transition-colors duration-150 hover:border-brand disabled:opacity-50"
-          >
-            Cancel
-          </button>
-        </>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          disabled={disabled}
-          className="rounded-chip border border-danger/40 bg-danger/10 px-3 py-1.5 text-xs font-bold text-danger transition-colors duration-150 hover:bg-danger/20 disabled:opacity-50"
-        >
-          Set all {paths.length} to noindex
-        </button>
-      )}
-    </div>
   );
 }
 

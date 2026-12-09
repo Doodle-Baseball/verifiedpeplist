@@ -30,7 +30,7 @@ import {
   type SeoTaskStatus,
 } from '@/lib/seo';
 import { getPageQualityIndex } from '@/lib/seo/page-quality';
-import { daysSince, type IndexDecision, type PageQualityFacts } from '@/lib/seo/indexing';
+import { daysSince, type IndexDecision } from '@/lib/seo/indexing';
 import { QUALITY_THRESHOLDS } from '@/config/seo-quality';
 import type { Offer } from '@/lib/schema';
 import { AdminDbError } from '@/lib/admin/vendors';
@@ -279,8 +279,10 @@ export async function getSeoDashboardData(): Promise<SeoDashboardData> {
     return { saved: savedSupplierSections.get(slug) ?? null, defaults };
   };
   const quality = await getPageQualityIndex();
-  const supplierActiveFor = (facts: PageQualityFacts | undefined): boolean | null =>
-    facts?.type === "supplier" ? facts.isActive : null;
+  const supplierActiveFor = (kind: SeoPageKind, slug: string | null): boolean | null => {
+    if (kind !== 'supplier' || slug === null) return null;
+    return supplierBySlug.get(slug)?.isActive ?? false;
+  };
   const toEntry = (kind: SeoPageKind, group: string, name: string, slug: string | null, defaults: SeoDefaults) => ({
     path: defaults.path,
     kind,
@@ -294,7 +296,7 @@ export async function getSeoDashboardData(): Promise<SeoDashboardData> {
     supplierContent: supplierContentFor(kind, slug),
     supplierSections: supplierSectionsFor(kind, slug),
     indexing: indexDecisionFor(defaults.path, quality.facts[defaults.path], overrides.get(defaults.path) ?? null),
-    supplierActive: supplierActiveFor(quality.facts[defaults.path]),
+    supplierActive: supplierActiveFor(kind, slug),
   });
   const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name);
 
