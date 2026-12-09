@@ -48,6 +48,16 @@ const nextConfig = {
       { source: '/coupon/zestyrat-coupon-code', destination: '/coupon', statusCode: 301 },
       // Every remaining /coupon/<vendor>-coupon-code page forwards to the supplier profile.
       { source: '/coupon/:slug-coupon-code', destination: '/supplier/:slug', statusCode: 301 },
+      // The reviews index, verified-labs page and Chrome extension pages were
+      // removed. Each forwards to the section that now covers its ground, so
+      // bookmarks and inbound links land somewhere useful rather than on a 404.
+      // Ratings live on the supplier profiles, COAs on the COA directory.
+      { source: '/review', destination: '/supplier', statusCode: 301 },
+      { source: '/labs', destination: '/coas', statusCode: 301 },
+      // :path* also covers /extension/privacy, /extension/welcome and
+      // /extension/uninstalled, the two of which Chrome used to open.
+      { source: '/extension', destination: '/', statusCode: 301 },
+      { source: '/extension/:path*', destination: '/', statusCode: 301 },
     ];
   },
   async headers() {
@@ -75,7 +85,6 @@ const nextConfig = {
       { source: '/supplier/:slug', headers: sharedPageCache },
       { source: '/coas', headers: sharedPageCache },
       { source: '/coupon/:slug', headers: sharedPageCache },
-      { source: '/review/:slug', headers: sharedPageCache },
       { source: '/compounds-images/:path*', headers: staticAssetCache },
       { source: '/favicon.png', headers: staticAssetCache },
     ];

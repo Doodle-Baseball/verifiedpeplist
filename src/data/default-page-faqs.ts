@@ -18,28 +18,36 @@ export interface FaqItem {
 export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
   '/supplier-listing': [
     {
-      question: 'What do you need from me?',
-      answer: `Your brand name, a contact email, your website, the link to your affiliate program sign-up page, your COA page, and the commission and customer discount you offer. Then a payment by Bitcoin or PayPal and a screenshot of it. Once the payment is confirmed, we join your affiliate program, set up our tracking links and build your listing.`,
+      question: 'What does the $50 actually get me?',
+      answer: `A brand page carrying your company details, products, certificates and a followable link to your store, plus your products inside the cost-per-mg comparison itself, a FEATURED badge, somewhere to publish your COAs, and email support. It renews monthly and you can stop whenever you like.`,
     },
     {
-      question: 'Does paying get my brand a good review?',
-      answer: `No. Paying gets your brand listed. Prices are compared exactly as published, and any rating of your brand is not affected by payment.`,
+      question: 'What do you need from me to get started?',
+      answer: `Your brand name, a contact email, your website, your affiliate sign-up link, your COA page, and the commission and customer discount you offer. That is the whole form. After payment we join your affiliate program, set up the tracking links and build the listing.`,
     },
     {
-      question: 'Do you guarantee traffic or sales?',
-      answer: `No. We don't promise any revenue, traffic, rankings or sales. Your payment covers your brand's listing on ${site.name} as described on this page.`,
+      question: 'How long until my listing is live?',
+      answer: `Within one business day of us confirming the payment. We check the funds arrived, that your links resolve and that your COAs load, then publish. If something does not check out we email you before publishing rather than after.`,
     },
     {
-      question: "Why aren't free listings available?",
-      answer: `Free listings are closed at the moment. Paid listings are open now.`,
+      question: 'How do I pay, and is a card an option?',
+      answer: `Bitcoin or PayPal. The payment step shows you the exact address to send to, and you upload a screenshot of the completed payment. We take no card details and store none. Put your brand name in the payment note so we can match it to your application.`,
     },
     {
-      question: 'How is my payment confirmed?',
-      answer: `After you submit the form with your payment screenshot, our team checks that the funds arrived. Your listing is published within one business day of the payment being confirmed and the listing approved.`,
+      question: 'Does paying move me up the rankings?',
+      answer: `No, and this is the part worth reading twice. Your products are compared on cost per milligram exactly as you publish them, and where that puts you is wherever the arithmetic puts you. We will not move you up, soften a comparison or leave out a figure that favours a competitor. That rule is why readers trust the links they click here, which makes it worth more to you than a favour would be.`,
     },
     {
-      question: 'Can I pay with PayPal?',
-      answer: `Yes. You can pay with PayPal or Bitcoin (BTC). The payment step shows you exactly where to send it. Put your brand name in the payment note so we can match it to your application.`,
+      question: 'Do you guarantee traffic, sales or a ranking?',
+      answer: `No. We promise no revenue, no traffic volume, no search ranking, no click count and no sales. Your $50 covers the listing described on this page and nothing beyond it. Anyone quoting you those figures is guessing.`,
+    },
+    {
+      question: 'Can I update my prices or cancel later?',
+      answer: `Yes to both. Email us and we will update your listing details, and we re-read published prices as they change. The listing renews monthly, so stopping is a matter of telling us not to renew. There is no contract to exit.`,
+    },
+    {
+      question: 'Why are free listings closed?',
+      answer: `Checking a supplier, reading its prices and keeping the page current is ongoing work, and doing it for free at scale meant doing it badly. Paid listings are open now and the $50 covers that work. Suppliers we index without a paid listing are still compared honestly.`,
     },
   ],
   '/': [
@@ -88,29 +96,6 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     },
   ],
 
-  '/review': [
-    {
-      question: 'Where do the ratings on this page come from?',
-      answer: `Each rating is the supplier's aggregate score from the public review source linked on its reviews page, shown only where we hold one. ${site.name} does not collect or verify reviews itself, so a supplier without a rating shows "not rated yet" rather than a made-up score.`,
-    },
-    {
-      question: 'Does a high rating mean the products are good?',
-      answer: `Not on its own. A rating reflects customers' experience with service, shipping and support, which is useful context but not a measure of product quality. Read the lab reports and certificates of analysis on each supplier's page alongside it.`,
-    },
-    {
-      question: 'How is the order of suppliers decided?',
-      answer: `The default order follows rating, then the number of reviews, then name. It never follows commission: ranking is by the numbers shown on the cards, and there is no paid placement.`,
-    },
-    {
-      question: 'A review or rating looks out of date. What should I do?',
-      answer: `Ratings are read from the supplier's public review page and can change at any time. Open the source link on the supplier's reviews page for the live figure, and tell us through the contact page if something here looks wrong so we can recheck it.`,
-    },
-    {
-      question: 'Which peptide suppliers have published COAs?',
-      answer: `Suppliers marked with a COA badge on this page have published certificates of analysis for their listings, and the badge shows what share of their listings is currently backed by one. Sort by "COA Verified" to see the best-covered first, and open a supplier's Full Details page for the certificate linked to each product.`,
-    },
-  ],
-
   '/coupon': [
     {
       question: 'How do I use a coupon code from this page?',
@@ -131,29 +116,6 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: 'How are the coupons ordered?',
       answer: `By default the largest discount leads. Because many suppliers run the same headline percentage, you can also sort by catalogue size or alphabetically to find a code from a supplier that actually stocks what you are comparing.`,
-    },
-  ],
-
-  '/extension': [
-    {
-      question: `What does the ${site.name} Chrome extension do?`,
-      answer: `When you open the store of a supplier we list, it shows that supplier's current ${site.name} coupon code and the discount it gives. You can copy the code, or fill it into the discount field, in one click.`,
-    },
-    {
-      question: 'Does it place or submit orders for me?',
-      answer: `No. It never submits an order, a form or a payment. Filling a code only puts the text into the discount field; you still review your cart and check out yourself on the supplier's own site.`,
-    },
-    {
-      question: 'Which browsers does it work in?',
-      answer: `Desktop Google Chrome. It is not available for Chrome on phones or tablets, or for Safari or Firefox.`,
-    },
-    {
-      question: 'Where do the codes come from?',
-      answer: `From the same list as our coupons page. When we add or update a supplier's code, the extension picks up the change by itself, with no update to install.`,
-    },
-    {
-      question: `Does ${site.name} earn money from the extension?`,
-      answer: `Sometimes. Offer links in the extension are our affiliate links, so we may earn a commission if you buy through them, at no extra cost to you. Commission never decides which suppliers or codes the extension shows.`,
     },
   ],
 
@@ -182,24 +144,20 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
 
   '/tools': [
     {
-      question: 'What are these tools for?',
-      answer: `They handle the arithmetic that makes listings comparable: converting a vial price into cost per milligram, working out reconstitution volumes and syringe units, calculating intranasal spray quantities, and walking through what a certificate of analysis should contain.`,
+      question: 'What do these tools actually do?',
+      answer: `They do the arithmetic a product listing leaves out. One converts a vial price into cost per milligram so two listings can be compared. One turns vial size, water volume and a target amount into the exact units to draw on a syringe. One works out micrograms per spray for an intranasal preparation. The last walks through what a certificate of analysis should contain. All five are free and need no account.`,
     },
     {
-      question: 'Do the calculators send my inputs anywhere?',
-      answer: `No. Every calculator runs entirely in your browser. Nothing you type is transmitted to us or stored, and no account is needed to use any of them.`,
+      question: 'Why compare on cost per milligram instead of the price on the page?',
+      answer: `Because headline price answers the wrong question. A $60 vial and a $90 vial tell you nothing until you know one holds 5 mg and the other 15 mg, at which point the dearer vial is less than half the price of the cheaper one. Cost per milligram puts every listing on one scale regardless of vial size or pack count, and it is the only figure that makes "cheapest" mean anything.`,
+    },
+    {
+      question: 'Does anything I type get sent or stored?',
+      answer: `No. Every calculation runs in your browser. Nothing you type is transmitted to us, logged or stored, no account is required, and closing the tab is all it takes to clear what you entered.`,
     },
     {
       question: 'Are these tools medical or dosing advice?',
-      answer: `No. They are arithmetic utilities for laboratory and research contexts only. Nothing here is medical advice, a dosing recommendation, or an endorsement of any compound, and nothing listed on this site is intended for human or animal consumption.`,
-    },
-    {
-      question: 'Which tool should I use to compare two listings?',
-      answer: `The price per mg calculator. Two vials at different sizes and prices cannot be compared on headline price alone; converting both to cost per milligram puts them on one scale, which is the same normalisation the comparison tables use.`,
-    },
-    {
-      question: 'Can I check results against real listings?',
-      answer: `Yes. The price per mg tool lets you check a figure you have calculated against live supplier listings tracked on the site, so you can see where a price sits relative to the rest of the market.`,
+      answer: `No. They are arithmetic utilities for laboratory and research contexts only. They compute a figure from the numbers you enter; they do not recommend one. Nothing here is medical advice, a dosing recommendation or an endorsement of any compound, and nothing listed on this site is intended for human or animal consumption.`,
     },
   ],
 
@@ -220,93 +178,62 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
 
   '/tools/price-per-mg': [
     {
-      question: 'How is cost per milligram calculated?',
-      answer: `The total price is divided by the total milligrams in the pack. For a multi-vial kit that means vial size multiplied by the number of vials, so a 10-vial kit is not mistaken for a single vial. The result is the figure that lets differently-sized listings be compared on one scale.`,
+      question: 'What do I enter for a multipack or a kit?',
+      answer: `Enter the size of one vial, then the number of vials in the pack, and let the calculator multiply. A 10-vial kit of 5 mg vials is 50 mg in total, not 5 mg. Entering the pack price against a single vial's size is the most common way to end up with a figure ten times too high, and it is why a kit can look expensive when it is the cheapest option on the page.`,
     },
     {
-      question: 'Why compare on price per mg rather than price?',
-      answer: `Because headline price says nothing about quantity. A cheaper vial can easily cost more per milligram than a larger one. Normalising to cost per milligram is the only way to tell which listing actually offers more material for the money.`,
+      question: 'Why does my figure differ from the one on the listing?',
+      answer: `Usually one of three reasons. You included shipping and the listing does not, since shipping changes with destination and order value. You used the list price where the listing is showing a code price, or the reverse, as the two are kept as separate figures. Or the listing was read at a different moment: every price on the site carries the time it was seen, and the supplier may have changed it since.`,
     },
     {
-      question: 'Does the calculation include shipping or discounts?',
-      answer: `The calculator works from the price you enter, so it includes whatever you type. Listings on the site show cost per milligram based on the observed price, with a supplier's sitewide coupon applied where one exists. Shipping is shown separately on supplier cards because it varies by destination and order value.`,
+      question: 'How should I treat a blend or a multi-compound vial?',
+      answer: `Add the components together: a 5 mg + 5 mg blend is 10 mg of total material. That keeps blends comparable with other blends, which is the useful comparison. Setting a blend against a single compound on cost per milligram alone rarely tells you much, because the milligrams are not of the same thing.`,
     },
     {
-      question: 'How do I handle blends and multi-compound listings?',
-      answer: `A blend's size is the combined total of its components, so a 5mg + 5mg blend is treated as 10mg. That keeps blends comparable with each other, though comparing a blend against a single compound on price per mg alone is rarely meaningful.`,
+      question: 'When is cost per dose more useful than cost per mg?',
+      answer: `Cost per mg answers which listing gives more material for the money. Cost per dose answers what a given quantity costs you from that vial, which is the figure that matters once you have fixed the amount you are working with. A larger vial can win on cost per mg and still be the wrong buy if most of it goes unused before it degrades.`,
     },
     {
-      question: 'Is a lower price per mg always the better buy?',
-      answer: `No. It is one input. Verification, whether a certificate of analysis exists for that batch, stock status, shipping terms and supplier track record all matter alongside price. The cheapest figure on a page is not automatically the right choice.`,
+      question: 'Does a discount code change the cost per mg?',
+      answer: `Yes, and it is worth checking both figures. Enter the price after the code to see what you would actually pay, and the price before it to see what the listing is worth without one. Codes are often restricted to certain sizes or a minimum order, so a code can make a smaller vial the cheaper option per milligram, reversing the usual rule that bigger is better value.`,
     },
   ],
 
   '/tools/calculator': [
     {
-      question: 'What does the reconstitution calculator do?',
-      answer: `It converts between vial strength, the volume of diluent added, and the resulting concentration, so you can work out syringe units for a target quantity, or solve in the other direction for the volume needed to reach a given concentration.`,
+      question: 'What do the three modes do?',
+      answer: `They rearrange one equation. Find units takes the vial size, the water you added and the amount you want, and returns the units to draw. Find amount works backwards, turning a mark on the barrel into a figure in micrograms. Find BAC water solves for the water volume that puts your target on an easy mark to read. Use whichever one matches the figure you are missing.`,
     },
     {
-      question: 'What are "units" in the result?',
-      answer: `Units refer to the graduations on an insulin-style syringe, where 100 units correspond to 1mL. The calculator converts a volume into those graduations so the figure can be read directly off the barrel.`,
+      question: 'How much bacteriostatic water should I add?',
+      answer: `There is no single correct volume, and this tool will not pick one for you. More water gives a weaker solution and more units per amount, which makes a small quantity easier to read off the barrel. Less water gives a stronger solution and a vial that lasts longer in storage. A 10 mg vial in 2 mL is 5 mg/mL, so one unit on a U-100 syringe holds 50 mcg. Pick the volume that puts your figure on a mark you can read without squinting.`,
     },
     {
-      question: 'Does the diluent volume change the total amount in the vial?',
-      answer: `No. Adding more diluent does not change how much material the vial contains; it only changes the concentration, and therefore the volume that corresponds to a given quantity. The total in the vial is fixed by its labelled strength.`,
+      question: 'What exactly is a "unit" on the syringe?',
+      answer: `A graduation on an insulin-style barrel, where 100 units is 1 mL, so one unit is 0.01 mL. It measures volume, never quantity: how much peptide sits in a unit depends entirely on how much water you added. The 1 mL, 0.5 mL and 0.3 mL barrels use the same scale, so a 0.3 mL syringe simply holds 30 units with the marks spaced further apart, which is why it is easier to read for small volumes.`,
     },
     {
-      question: 'Is this calculator giving me a dose?',
-      answer: `No. It performs unit arithmetic only, for laboratory and research contexts. It does not recommend quantities, protocols or frequencies, and nothing listed on this site is intended for human or animal consumption.`,
-    },
-    {
-      question: 'Are my inputs saved?',
-      answer: `No. The calculator runs entirely in your browser. Nothing you enter is sent to us or stored anywhere, and no account is required.`,
+      question: 'Is any of this dosing advice?',
+      answer: `No. It is a unit converter. It computes what a volume contains at a concentration you specify, and recommends nothing. Everything here is for research and laboratory use only, nothing listed on this site is intended for human or animal consumption, and the vial size you type is an assumption the arithmetic cannot verify. Check it against the batch certificate of analysis for the product in hand.`,
     },
   ],
 
   '/tools/intranasal': [
     {
-      question: 'What does the intranasal calculator work out?',
-      answer: `It relates vial strength, diluent volume and spray-pump volume to give the quantity delivered per spray and the number of sprays a bottle yields, so a spray formulation can be described in the same quantitative terms as a vial.`,
+      question: 'How do I work out the amount in one actuation?',
+      answer: `Divide the peptide in the vial by the bacteriostatic water added to get the concentration, then divide that by the actuations your pump delivers per millilitre. A 10 mg vial in 10 mL is 1,000 mcg/mL, so a 0.1 mL pump (10 actuations per mL) carries 100 mcg a press and a 0.05 mL pump (20 per mL) carries 50 mcg. Use the volume printed on your own pump rather than a typical figure.`,
     },
     {
-      question: 'What spray volume should I enter?',
-      answer: `Use the figure quoted by the pump's manufacturer. Metered nasal pumps commonly deliver around 0.1mL per actuation, but this varies by device, so the value printed for your specific pump is the one that makes the result meaningful.`,
+      question: 'How many actuations does a bottle actually give?',
+      answer: `On paper it is the bottle volume times the actuations per millilitre, so 10 mL at 10 per mL is 100. The calculator rounds down, because a part-filled last press is not a full one. In practice you get fewer still: priming the pump costs several, and a residual volume always stays below the dip tube where it cannot be drawn up.`,
     },
     {
-      question: 'Why does the sprays-per-bottle figure come out lower than expected?',
-      answer: `Pumps need priming, and a residual volume always remains below the dip tube that cannot be drawn up. The arithmetic here describes total volume divided by per-spray volume; real-world yield is lower.`,
+      question: 'How is the cost of one actuation worked out?',
+      answer: `The vial price is divided by the actuations in one bottle, so a $40 vial over 100 actuations is $0.40 each. It assumes one vial fills one bottle, which means the bottle volume you enter should be the water you actually added. A low cost per actuation can also just mean a weak solution, so compare the concentration alongside it.`,
     },
     {
-      question: 'Is this a dosing recommendation?',
-      answer: `No. It is a unit-conversion tool for laboratory and research contexts only. It does not recommend quantities, schedules or routes, and nothing listed on this site is intended for human or animal consumption.`,
-    },
-    {
-      question: 'Does anything I enter leave my browser?',
-      answer: `No. The calculation runs locally in your browser. Nothing is transmitted to us or stored, and no account is needed.`,
-    },
-  ],
-
-  '/tools/coa-reader': [
-    {
-      question: 'What should a complete COA contain?',
-      answer: `The product and its batch or lot number, a named analytical method with real parameters, the actual result rather than only a summary figure, the testing laboratory's identity, an analyst or QA sign-off, and a date. Missing any of these weakens what the document can tell you.`,
-    },
-    {
-      question: 'What is the difference between third-party and in-house testing?',
-      answer: `Third-party testing is performed by a laboratory independent of the seller; in-house QA is the seller testing their own product. Both can be legitimate, but independent testing carries more weight, and a document does not always make the distinction obvious.`,
-    },
-    {
-      question: 'Why does a chromatogram matter?',
-      answer: `A chromatogram or mass spectrum lets a reader check the stated purity against the underlying trace. A typed percentage with nothing behind it is the weakest form of evidence a certificate can offer, because there is no way to verify where the number came from.`,
-    },
-    {
-      question: 'What are the clearest warning signs?',
-      answer: `No lot number anywhere; no analytical method named; no chromatogram or spectrum; the same certificate reused across different products or batches; dates that do not line up with when the product was listed; stripped PDF metadata; and no laboratory or analyst identified.`,
-    },
-    {
-      question: 'Does this tool store the COA I am checking?',
-      answer: `No. The checklist runs entirely in your browser and nothing you tick is sent anywhere. It is a reading aid, not an upload or verification service.`,
+      question: 'Is this calculator dosing advice?',
+      answer: `No. It converts between amount, volume, concentration and price, and nothing more. It does not recommend amounts, schedules or routes, and everything listed on VerifiedPepList is for laboratory research only, not for human or animal consumption.`,
     },
   ],
 };

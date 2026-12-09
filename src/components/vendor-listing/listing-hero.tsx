@@ -170,12 +170,20 @@ export function ListingHero({ heading, supplierCount }: { heading: string | null
 
       <div className="listing-hero-screen relative mx-auto grid max-w-shell items-center gap-12 px-4 pb-10 pt-8 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:py-10">
         <div>
-          <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-pill border border-line bg-surface-raised px-4 py-2 font-mono text-micro font-bold uppercase tracking-widest text-content shadow-card">
-            <span className="relative flex h-2 w-2">
-              <span aria-hidden="true" className="badge-ping absolute inline-flex h-full w-full rounded-full bg-warn" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-warn" />
+          {/* Two halves in one pill: the live status dot, then the state it
+              reports, so the eye reads "status: closed" rather than a slogan. */}
+          <p className="animate-fade-up inline-flex items-stretch overflow-hidden rounded-pill border border-line bg-surface-raised shadow-card">
+            <span className="flex items-center gap-2 bg-surface-sunken px-3.5 py-2 font-mono text-micro font-black uppercase tracking-widest text-muted">
+              <span className="relative flex h-2 w-2">
+                <span aria-hidden="true" className="badge-ping absolute inline-flex h-full w-full rounded-full bg-warn" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-warn" />
+              </span>
+              Status
             </span>
-            Free listings are closed
+            <span aria-hidden="true" className="w-px bg-line" />
+            <span className="px-3.5 py-2 font-mono text-micro font-black uppercase tracking-widest text-content">
+              Free listings are closed
+            </span>
           </p>
 
           <h1 className="animate-fade-up animate-delay-100 mt-6 text-4xl font-black leading-tight tracking-tight text-content sm:text-5xl lg:text-6xl">

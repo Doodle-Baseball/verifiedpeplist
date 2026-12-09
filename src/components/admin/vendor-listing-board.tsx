@@ -140,7 +140,7 @@ function Detail({ label, children, wide = false }: { label: string; children: Re
 }
 
 function OutboundLink({ href }: { href: string | null }) {
-  if (!href) return <>—</>;
+  if (!href) return <>Not provided</>;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
       <span className="break-all">{href.replace(/^https?:\/\//, '')}</span>
@@ -244,7 +244,7 @@ function RequestCard({
             {request.email}
           </a>
         </Detail>
-        <Detail label="Contact number">{request.contactNumber ?? '—'}</Detail>
+        <Detail label="Contact number">{request.contactNumber ?? 'Not provided'}</Detail>
         <Detail label="Website">
           <OutboundLink href={request.websiteUrl} />
         </Detail>
@@ -254,7 +254,7 @@ function RequestCard({
         <Detail label="COA page">
           <OutboundLink href={request.coaPageUrl} />
         </Detail>
-        <Detail label="Payment method">{request.paymentMethod ? PAYMENT_METHOD_LABEL[request.paymentMethod] : '—'}</Detail>
+        <Detail label="Payment method">{request.paymentMethod ? PAYMENT_METHOD_LABEL[request.paymentMethod] : 'Not provided'}</Detail>
         <Detail label="Commission">{formatPercent(request.commissionPercent)}</Detail>
         <Detail label="Customer discount">{formatPercent(request.customerDiscountPercent)}</Detail>
         <Detail label="Payment screenshot">
@@ -265,7 +265,7 @@ function RequestCard({
               <ExternalIcon className="h-3 w-3 shrink-0" />
             </a>
           ) : (
-            '—'
+            'Not provided'
           )}
         </Detail>
       </dl>

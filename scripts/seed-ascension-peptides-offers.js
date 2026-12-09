@@ -11,7 +11,7 @@ const COA_PAGE = 'https://ascensionpeptides.com/certificates-of-analysis/';
 // 5-Amino-1MQ, so it defaults to in stock like every other listing here.
 //
 // The vendor sells two 100 mg GHK-Cu vials that differ only by volume (10 mL vs 3 mL, at
-// different prices) — a distinction this schema has no field for. Both are added as real,
+// different prices), a distinction this schema has no field for. Both are added as real,
 // separately priced listings; because they share the same product/form/size key, a second
 // script run (e.g. to attach coa_url once the migration lands) may only update one of the two
 // matching database rows rather than both.

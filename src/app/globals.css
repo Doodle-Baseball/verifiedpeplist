@@ -127,7 +127,7 @@
 
   /* Only h1 and h2 are uppercased. That is where the reference site measures
      it, and its h3-level headings ("Ways to pay and save") stay sentence
-     case — uppercasing those too would shout over the body copy. Sizes are
+     case, because uppercasing those too would shout over the body copy. Sizes are
      defaults: any heading already carrying a text-* utility keeps it, since
      utilities are emitted after this layer. */
   h1, h2 { text-transform: uppercase; }
@@ -323,12 +323,20 @@
       0 10px 20px -6px rgb(var(--brand) / 0.45);
     transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease;
   }
+  /* Hover deepens the drop edge and the glow but must NOT move the button.
+     translateY here lifted it out from under a pointer resting near its bottom
+     edge, which dropped :hover, which dropped the lift, which put the button
+     back under the pointer: a loop that fired ~50 enter/leave events a second
+     on a completely stationary cursor. It read as the button flickering and
+     made it hard to click. Growing the edge from 4px to 6px gives the same
+     "rising keycap" read with a hit box that never moves. The :active press
+     below still transforms, which is safe: it moves downward, and a pressed
+     pointer keeps :active even if it leaves the element. */
   @media (hover: hover) {
     .btn-3d:hover {
-      transform: translateY(-2px);
       box-shadow:
         0 6px 0 0 rgb(var(--brand-strong)),
-        0 14px 24px -6px rgb(var(--brand) / 0.5);
+        0 16px 26px -6px rgb(var(--brand) / 0.55);
     }
   }
   .btn-3d:active {
@@ -356,7 +364,7 @@
   .btn-gradient:active { transform: translateY(0); }
 
   /* The reference site's headline CTA: a bright green pill carrying very dark
-     green text. The dark ink is the whole trick — white on this green is
+     green text. The dark ink is the whole trick: white on this green is
      about 1.9:1, so the vivid colour is only usable this way. */
   .btn-pill {
     background: rgb(var(--brand-bright));
@@ -561,9 +569,14 @@
       0 1px 2px rgb(var(--content) / 0.04),
       0 12px 28px -14px rgb(var(--content) / 0.18);
   }
+  /* Hover deepens the card and lifts its art, but must NOT move the card
+     itself. The old rule translated the whole card up 8px and scaled it, which
+     dragged every link inside it out from under the pointer between mousedown
+     and mouseup: measured, a "Shop Now" anchor moved 6px and the click was
+     lost every time. Depth now comes from the shadow and the lit top edge,
+     which cost nothing positionally. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .card-3d:hover {
-      transform: perspective(900px) translateY(-8px) rotateX(2.5deg) scale(1.018);
       box-shadow:
         inset 0 1px 0 0 rgb(255 255 255 / 0.75),
         0 2px 6px rgb(var(--content) / 0.06),
@@ -661,6 +674,26 @@
 @keyframes loading-shimmer {
   from { transform: translateX(-100%); }
   to { transform: translateX(100%); }
+}
+
+/* Navigation overlay bar. The fill cannot know how much of a server-rendered
+   route has arrived, so it stops short of 100% and waits. A highlight sweeping
+   the filled portion is what tells the reader it is still working, rather than
+   a bar that has died partway across. */
+.nav-progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+.nav-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  animation: loading-shimmer 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress-fill::after { animation: none; }
 }
 
 /* Splash spinner. Two independent animations on purpose: the <svg> rotates at

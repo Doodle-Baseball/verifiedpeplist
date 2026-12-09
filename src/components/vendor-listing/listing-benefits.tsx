@@ -21,15 +21,15 @@ function BenefitCard({
       data-reveal="zoom"
       data-reveal-delay={index * 120}
       className={cn(
-        'card-3d rounded-panel border bg-surface-raised p-6 sm:p-7',
+        'card-3d flex flex-col rounded-panel border bg-surface-raised p-6 sm:p-7',
         raised ? 'border-accent/30 shadow-lift md:relative md:-top-3' : 'border-line',
       )}
     >
       <div aria-hidden="true" className="card-3d-layer flex h-40 items-center justify-center rounded-card bg-accent-tint">
         {art}
       </div>
-      <h3 className="mt-7 text-base font-bold text-content">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+      <h3 className="mt-7 text-base font-black leading-snug text-content">{title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{body}</p>
     </article>
   );
 }
@@ -85,35 +85,46 @@ function ProfileArt() {
   );
 }
 
-/** "What you get": the three things a listing gives a brand. */
+/**
+ * "What you get": the three things a listing gives a brand. This section also
+ * carries the argument the buyer-journey section used to make on its own, so
+ * the page states it once instead of twice.
+ */
 export function ListingBenefits() {
   return (
-    <section aria-labelledby="benefits-heading" className="py-4 sm:py-8">
-      <div data-reveal className="text-center">
-        <p className="eyebrow text-accent">What you get</p>
-        <h2 id="benefits-heading" className="mx-auto mt-3 max-w-2xl text-xl font-bold leading-snug tracking-tight text-content sm:text-3xl">
-          Where researchers are already <span className="text-accent">comparing prices</span>
+    <section aria-labelledby="benefits-heading">
+      <div data-reveal className="mx-auto max-w-2xl text-center">
+        <span className="inline-flex items-center gap-2 rounded-pill border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-4 py-2 font-mono text-micro font-black uppercase tracking-wider text-white shadow-card">
+          What you get
+        </span>
+        <h2 id="benefits-heading" className="mt-5 text-2xl font-black leading-tight tracking-tight text-content sm:text-4xl">
+          Be there when they <span className="text-accent">pick a supplier</span>
         </h2>
+        <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+          Nobody buys a peptide from a banner. They buy after weighing cost per mg, vial size, published
+          certificates and whether the company looks real. A listing puts your brand inside that comparison,
+          while the decision is being made.
+        </p>
       </div>
-      <div className="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
+      <div className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
         <BenefitCard
           index={0}
           art={<ProfileArt />}
           title="A brand page buyers can check"
-          body="Your company details, your products, your certificates and your store link on one page: the page a cautious buyer opens before they commit to an order."
+          body="Your company details, products, certificates and store link on one page: what a cautious buyer opens before they commit to an order."
         />
         <BenefitCard
           index={1}
           raised
           art={<BacklinkArt />}
           title="A backlink to your brand"
-          body={`A followable link from ${site.name} to your store, placed on your brand page so a reader who has just compared you favourably can act on it immediately.`}
+          body={`A followable link from ${site.name} to your store, on your brand page, so a reader who has just compared you favourably can act on it straight away.`}
         />
         <BenefitCard
           index={2}
           art={<ComparisonArt />}
           title="In the comparison itself"
-          body="Your products sit in the directory normalised to cost per mg, next to every other supplier. Not an advert beside the results: a row inside them."
+          body="Your products sit in the directory normalised to cost per mg, beside every other supplier. Not an advert next to the results: a row inside them."
         />
       </div>
     </section>
