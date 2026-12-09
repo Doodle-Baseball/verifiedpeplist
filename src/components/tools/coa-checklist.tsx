@@ -197,8 +197,9 @@ export function CoaChecklist() {
   return (
     <div>
       <p className="text-sm text-muted">
-        Open the COA you&rsquo;re checking and tap what it actually shows on both lists below. This runs entirely
-        in your browser: nothing you tick is sent anywhere.
+        Open the certificate you are checking and tick only what it genuinely shows, on both lists. What is
+        missing counts as much as what is there. Everything runs in your browser; nothing you tick is sent
+        anywhere.
       </p>
 
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -2,10 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CoaFieldAccordion, type CoaField } from '@/components/tools/coa-field-accordion';
 import { CoaChecklist } from '@/components/tools/coa-checklist';
-import { ChromatogramIllustration } from '@/components/tools/chromatogram-illustration';
-import { ExampleTable } from '@/components/tools/example-table';
 import {
-  ArrowRightIcon,
   BoltIcon,
   BoxIcon,
   ClockIcon,
@@ -21,7 +18,6 @@ import { site } from '@/config/site';
 import { staticSeoPage } from '@/config/seo-pages';
 import { pageMetadata } from '@/lib/seo-defaults';
 import { getSeoOverride, withSeo } from '@/lib/seo';
-import { PageFaqSection } from '@/components/faq/page-faq-section';
 import { BuyPeptidesSection } from '@/components/tools/buy-peptides-section';
 import { cn } from '@/lib/cn';
 import { PageSeo } from '@/components/seo/page-seo';
@@ -37,23 +33,6 @@ const GUIDE_PANEL_CLASS = 'mt-8 rounded-panel border border-line bg-surface-rais
 const GUIDE_HEADING_CLASS = 'mt-3 text-3xl font-black leading-tight text-content sm:text-4xl';
 const GUIDE_TEXT_CLASS = 'text-sm leading-7 text-muted sm:text-base';
 const INLINE_LINK_CLASS = 'font-bold text-brand hover:underline';
-
-/** Illustrative only: shows how a peak table reads, not results for any real batch. */
-const HPLC_PEAK_COLUMNS = ['Peak', 'Retention time', 'Area %', 'What it is'];
-const HPLC_PEAK_ROWS = [
-  ['1', '3.2 min', '0.4%', 'Early-eluting impurity'],
-  ['2', '11.8 min', '98.9%', 'Main peak (target peptide)'],
-  ['3', '12.6 min', '0.7%', 'Related impurity'],
-];
-const HPLC_MAIN_PEAK_ROW = 1;
-const HPLC_PEAK_TOTAL = ['Total', '', '100.0%', ''];
-
-/** Illustrative only: the ions a 1,419.5 Da peptide would be expected to show. */
-const MASS_SPEC_COLUMNS = ['Ion reported', 'How it is calculated', 'Expected m/z'];
-const MASS_SPEC_ROWS = [
-  ['[M+H]+', '1,419.5 + 1.007', '1,420.5'],
-  ['[M+2H]2+', '(1,419.5 + 2.014) ÷ 2', '710.8'],
-];
 
 export async function generateMetadata(): Promise<Metadata> {
   return withSeo(PAGE.path, pageMetadata(PAGE));
@@ -177,7 +156,7 @@ export default async function CoaReaderGuidePage() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            COA Reader · Field guide
+            COA reader · Field guide
           </span>
           <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-[0.95] text-content sm:text-6xl">
             {seo?.h1 ? (
@@ -189,24 +168,25 @@ export default async function CoaReaderGuidePage() {
             )}
           </h1>
           <p className="animate-fade-up animate-delay-200 mx-auto mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            How to read a peptide certificate of analysis: every field, what the numbers mean, and the red flags
-            that signal a fake.
+            What each field on a certificate of analysis is for, what the number printed against it actually
+            measures, and the marks that give away a fabricated document. Work your own COA through the checklist
+            below, field by field.
           </p>
           <div className="animate-fade-up animate-delay-300 mx-auto mt-8 flex max-w-2xl items-start gap-4 rounded-card border border-danger/25 bg-surface-raised p-4 text-left shadow-card sm:p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger">
               <WarningIcon className="h-5 w-5" />
             </span>
             <p className="text-sm leading-6 text-muted">
-              <strong className="font-bold text-content">Watch for fakes.</strong> Fraudulent certificates
-              are common in the peptide market. A real COA names a specific batch, an identifiable lab,
-              and a dated analytical method. If any of those are missing, treat the document with extra
-              skepticism.
+              <strong className="font-bold text-content">Watch for fakes.</strong> Fabricated certificates
+              circulate widely in this market, and a convincing layout costs nothing to produce. A genuine COA
+              ties itself to one batch, names a laboratory you could contact, and dates the method it used.
+              Where any of the three is missing, you are holding a claim rather than evidence.
             </p>
           </div>
         </section>
 
         <section aria-labelledby="checklist-heading" className={cn(GUIDE_PANEL_CLASS, 'mt-12')}>
-          <p className="eyebrow">Interactive</p>
+          <p className="eyebrow">Check your own</p>
           <h2 id="checklist-heading" className={GUIDE_HEADING_CLASS}>
             COA verification <span className="italic text-accent">checklist</span>
           </h2>
@@ -225,15 +205,22 @@ export default async function CoaReaderGuidePage() {
             </div>
             <div className="space-y-4 lg:col-span-2">
               <p className={GUIDE_TEXT_CLASS}>
-                A certificate of analysis is a batch-specific document summarizing the analytical results for a
-                particular peptide lot. It&rsquo;s what connects a physical vial to its identity, purity, content,
-                and contaminant profile: the four things worth knowing before trusting a research peptide.
+                A certificate of analysis is a batch document. It records what one specific lot was tested for and
+                what came back, which is what ties the vial in your hand to something measured rather than to a
+                label and a promise.
               </p>
               <p className={GUIDE_TEXT_CLASS}>
-                A good COA answers four questions: <strong className="text-content">Identity</strong> (is this the
-                right molecule?), <strong className="text-content">Purity</strong> (how chemically clean is it?),{' '}
-                <strong className="text-content">Content</strong> (how much actual peptide?), and{' '}
-                <strong className="text-content">Contaminants</strong> (what else is present?).
+                A COA worth reading answers four questions:{' '}
+                <strong className="text-content">Identity</strong> (is this the right molecule?),{' '}
+                <strong className="text-content">Purity</strong> (how clean is the material?),{' '}
+                <strong className="text-content">Content</strong> (how much of the vial is peptide?), and{' '}
+                <strong className="text-content">Contaminants</strong> (what came along with it?). One that answers
+                fewer narrows what you can conclude, however confident the figure at the top looks.
+              </p>
+              <p className={GUIDE_TEXT_CLASS}>
+                None of it is a guarantee. A COA is a research documentation tool, not a medical certificate, and it
+                describes the batch that was tested rather than the vial on your shelf. Check that the lot numbers
+                match before you lean on it.
               </p>
             </div>
           </div>
@@ -248,14 +235,14 @@ export default async function CoaReaderGuidePage() {
               </h2>
             </div>
             <p className={cn('lg:col-span-2', GUIDE_TEXT_CLASS)}>
-              This reader is one part of how {site.name} approaches certificate verification. Alongside
-              this field guide, our{' '}
+              This reader is one part of how {site.name} treats certificates. The{' '}
               <Link href="/coas" className={INLINE_LINK_CLASS}>
                 lab reports directory
               </Link>{' '}
-              links directly to supplier-published certificates, and every supplier profile notes whether
-              a COA is on file for each listing. Together, these tools help you cross-check claims
-              rather than accepting them at face value.
+              links straight through to the documents suppliers have published, and every supplier profile records
+              whether a COA is on file against each listing. Read together, they let you check a claim against its
+              source instead of taking the claim on trust, and they make a missing certificate as visible as a
+              published one.
             </p>
           </div>
         </section>
@@ -267,6 +254,10 @@ export default async function CoaReaderGuidePage() {
               <h2 id="fields-heading" className={GUIDE_HEADING_CLASS}>
                 Field-by-field <span className="italic text-accent">breakdown</span>
               </h2>
+              <p className={cn('mt-3 max-w-2xl', GUIDE_TEXT_CLASS)}>
+                Nine fields, in the order a certificate usually prints them. Open any one for what it should
+                contain, and for what a thin version of it quietly leaves out.
+              </p>
             </div>
             <p className="font-mono text-micro font-bold uppercase tracking-wide text-muted">{FIELDS.length} fields</p>
           </div>
@@ -274,139 +265,10 @@ export default async function CoaReaderGuidePage() {
             <CoaFieldAccordion fields={FIELDS} />
           </div>
         </section>
-
-        <section aria-labelledby="hplc-heading" className={GUIDE_PANEL_CLASS}>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-10">
-            <div>
-              <p className="eyebrow">Purity</p>
-              <h2 id="hplc-heading" className={GUIDE_HEADING_CLASS}>
-                How to Read an <span className="italic text-accent">HPLC Chromatogram</span>
-              </h2>
-            </div>
-            <div className="min-w-0 space-y-5 lg:col-span-2">
-              <p className={GUIDE_TEXT_CLASS}>
-                An HPLC chromatogram is a graph of everything the detector picked up as the sample passed through the
-                column. Time runs along the bottom (retention time, in minutes) and signal strength runs up the side.
-                Each peak is a separate substance, and the target peptide should be the largest one by far.
-              </p>
-              <ChromatogramIllustration />
-              <p className={GUIDE_TEXT_CLASS}>
-                Purity is calculated from peak areas: the main peak&rsquo;s area divided by the total area of all
-                peaks. The table below is an illustrative example of how a peak table appears on a COA.
-              </p>
-              <ExampleTable
-                caption="Illustrative HPLC peak table"
-                columns={HPLC_PEAK_COLUMNS}
-                rows={HPLC_PEAK_ROWS}
-                footer={HPLC_PEAK_TOTAL}
-                highlightRow={HPLC_MAIN_PEAK_ROW}
-              />
-              <p className={GUIDE_TEXT_CLASS}>
-                In this example the reported purity is 98.9%. Small peaks sitting close to the main peak are usually
-                related impurities from synthesis, such as shortened or incomplete sequences. Peptides are normally
-                detected at around 214–220&nbsp;nm, so check that the wavelength is listed. Remember that HPLC purity
-                describes how clean the material is, not how much peptide is in the vial; that is what net peptide
-                content covers.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="ms-heading" className={GUIDE_PANEL_CLASS}>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-10">
-            <div>
-              <p className="eyebrow">Identity</p>
-              <h2 id="ms-heading" className={GUIDE_HEADING_CLASS}>
-                How to Read <span className="italic text-accent">Mass Spectrometry</span> Results
-              </h2>
-            </div>
-            <div className="min-w-0 space-y-5 lg:col-span-2">
-              <p className={GUIDE_TEXT_CLASS}>
-                Mass spectrometry confirms identity by measuring the molecular weight of what is in the sample and
-                comparing it with the peptide&rsquo;s theoretical weight. If the two match closely, the expected
-                molecule is present. A match does not measure purity, and it cannot by itself confirm the exact amino
-                acid sequence.
-              </p>
-              <p className={GUIDE_TEXT_CLASS}>
-                The number on a COA often does not equal the molecular weight, which confuses many readers. Mass
-                spectrometers measure mass-to-charge ratio (m/z), and peptides usually pick up one or more protons,
-                so the result may be reported as a charged ion rather than the neutral mass. The illustrative example
-                below uses a peptide with a theoretical molecular weight of 1,419.5&nbsp;Da.
-              </p>
-              <ExampleTable
-                caption="Illustrative mass spec results for a 1,419.5 Da peptide"
-                columns={MASS_SPEC_COLUMNS}
-                rows={MASS_SPEC_ROWS}
-              />
-              <p className="rounded-card border border-accent/25 bg-accent-tint px-4 py-3.5 text-sm leading-7 text-content sm:px-5 sm:text-base">
-                If a COA lists 710.8 for this peptide, that is a match, not an error. What should worry you is an
-                observed mass that matches no reasonable ion of the target, or a COA that gives a single &ldquo;MW
-                confirmed&rdquo; line with no spectrum and no numbers.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="cross-check-heading"
-          className="relative mt-8 overflow-hidden rounded-panel border border-accent/25 bg-accent-tint p-5 shadow-card sm:p-8"
-        >
-          <span
-            aria-hidden="true"
-            className="hidden pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/15 blur-3xl"
-          />
-          <div className="relative grid grid-cols-1 items-center gap-6 lg:grid-cols-3 lg:gap-10">
-            <div>
-              <p className="eyebrow">Next step</p>
-              <h2 id="cross-check-heading" className={GUIDE_HEADING_CLASS}>
-                Cross-check with published <span className="italic text-accent">lab reports</span>
-              </h2>
-            </div>
-            <div className="flex flex-col items-start gap-5 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
-              <p className={cn('max-w-xl', GUIDE_TEXT_CLASS)}>
-                Instead of judging a COA image in isolation, cross-check it against the reports suppliers have
-                published for the same compound, and contact the testing lab directly if anything looks off.
-              </p>
-              <Link
-                href="/coas"
-                className="btn-3d inline-flex shrink-0 items-center gap-2 rounded-pill bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-strong"
-              >
-                <DocumentIcon className="h-4 w-4" />
-                Browse lab reports
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="bottom-line-heading" className={GUIDE_PANEL_CLASS}>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-10">
-            <div>
-              <p className="eyebrow">Summary</p>
-              <h2 id="bottom-line-heading" className={GUIDE_HEADING_CLASS}>
-                Bottom <span className="italic text-accent">line</span>
-              </h2>
-            </div>
-            <div className="space-y-4 lg:col-span-2">
-              <p className="text-base font-bold leading-7 text-content sm:text-lg">
-                HPLC tells you how clean it is. MS tells you what it is. Net content tells you how much. Contaminant
-                tests tell you what else is in it. A complete COA touches all four.
-              </p>
-              <p className={GUIDE_TEXT_CLASS}>
-                A COA is a research documentation tool, not a medical certificate or a guarantee. Pair it with your
-                own judgment and quality checks rather than treating it as a substitute for either.
-              </p>
-            </div>
-          </div>
-        </section>
       </div>
 
       {/* Outside the page container so the product rail runs the full width of the screen. */}
-      <BuyPeptidesSection supplierSlug="disguised-alpha" className="mt-8" />
-
-      <div className="mx-auto max-w-shell px-4 pb-14">
-        <PageFaqSection path="/tools/coa-reader" className="mt-14" />
-      </div>
+      <BuyPeptidesSection supplierSlug="disguised-alpha" className="mt-8 pb-14" />
     </div>
   );
 }
