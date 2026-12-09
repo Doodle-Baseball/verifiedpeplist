@@ -79,9 +79,9 @@ export const STATIC_SEO_PAGES = [
     path: '/tools/calculator',
     name: 'Reconstitution calculator',
     group: 'Tools',
-    title: `Reconstitution Calculator | Peptide Vial & Syringe Units | ${site.name}`,
+    title: 'Peptide Reconstitution Calculator: BAC Water & Syringe Units',
     description:
-      'Convert vial size and bacteriostatic water into exact syringe units: solve for units, dose, or BAC water.',
+      'Free peptide reconstitution calculator. Enter vial size, BAC water and target amount to get concentration and U-100 syringe units. Research use only.',
     h1: 'Reconstitution Calculator',
   },
   {
@@ -151,14 +151,6 @@ export const STATIC_SEO_PAGES = [
     h1: 'Sales',
   },
   {
-    path: '/labs',
-    name: 'Verified labs',
-    group: 'Verification',
-    title: `Verified Labs | ${site.name}`,
-    description: `What "verified" means on ${site.name}, which suppliers publish certificates of analysis, and how to read a COA before you trust a purity number.`,
-    h1: 'Verified Labs',
-  },
-  {
     path: '/coupon',
     name: 'Coupons',
     group: 'Main pages',
@@ -167,36 +159,12 @@ export const STATIC_SEO_PAGES = [
     h1: 'Supplier coupon codes.',
   },
   {
-    path: '/review',
-    name: 'Reviews',
-    group: 'Main pages',
-    title: `Peptide Supplier Reviews & Ratings | ${site.name}`,
-    description: `Overall ratings and review counts for every peptide supplier ${site.name} tracks, with a full reviews page, product catalog and lab report coverage for each.`,
-    h1: 'Supplier reviews.',
-  },
-  {
     path: '/supplier-listing',
     name: 'Supplier Listing',
     group: 'Company',
-    title: `Supplier Listing | ${site.name}`,
-    description: `List your peptide brand on ${site.name}: compare your prices per mg, get a dedicated brand page, and choose Basic or Pro for extra visibility and promotion.`,
+    title: `List Your Peptide Brand | ${site.name}`,
+    description: `Get your peptide brand into the ${site.name} price comparison for $50 a month: a dedicated brand page, your COAs, a backlink, and prices ranked per mg.`,
     h1: `List your brand on ${site.name}.`,
-  },
-  {
-    path: '/extension',
-    name: 'Chrome extension',
-    group: 'Main pages',
-    title: `Free Chrome Extension for Peptide Coupon Codes | ${site.name}`,
-    description: `The free ${site.name} Chrome extension shows a supplier's current coupon code while you shop on its site, so you can copy or fill it in one click.`,
-    h1: `${site.name} Coupon Codes: Free Chrome Extension`,
-  },
-  {
-    path: '/extension/privacy',
-    name: 'Extension privacy policy',
-    group: 'Legal',
-    title: `Chrome Extension Privacy Policy | ${site.name}`,
-    description: `What the ${site.name} Chrome extension reads, what it sends to ${site.name}, what it never collects, and how to reach us.`,
-    h1: 'Chrome Extension Privacy Policy',
   },
 ] as const satisfies readonly StaticSeoPage[];
 

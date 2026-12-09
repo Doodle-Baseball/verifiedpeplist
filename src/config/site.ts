@@ -84,7 +84,6 @@ export const footerNav: readonly { heading: string; links: readonly NavChild[] }
     heading: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Research Guides', href: '/guide' },
       { label: 'Contact Us', href: '/contact' },
     ],
   },

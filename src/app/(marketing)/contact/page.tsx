@@ -7,11 +7,13 @@ import { getSeoOverride, withSeo } from '@/lib/seo';
 import {
   ArrowRightIcon,
   BoltIcon,
+  CheckIcon,
   ClockIcon,
   ExternalIcon,
   MailIcon,
   StoreIcon,
 } from '@/components/icons/icons';
+import { AccentedHeading } from '@/components/ui/accented-heading';
 import { PageSeo } from '@/components/seo/page-seo';
 
 const PAGE = staticSeoPage('/contact');
@@ -27,6 +29,13 @@ const FIELD_CLASS =
   'hover:border-line-strong focus:border-brand focus:ring-4 focus:ring-brand/15';
 
 const LABEL_CLASS = 'text-xs font-black uppercase tracking-wide text-content';
+
+/** Restates, as scannable chips, what the page already promises in prose. */
+const HERO_ASSURANCES = [
+  'Replies in 1 to 2 business days',
+  'Corrections checked against the supplier page',
+  'No newsletter sign-up',
+] as const;
 
 /** Sidebar cards: one shell, so the three line up exactly. */
 function SideCard({
@@ -68,19 +77,37 @@ export default async function ContactPage() {
         <PageSeo seo={PAGE} />
 
         <header className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-brand-soft px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-strong">
-            <MailIcon className="h-3.5 w-3.5" />
+          <span className="animate-fade-up inline-flex items-center gap-2 rounded-pill border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong px-4 py-2 font-mono text-micro font-black uppercase tracking-wider text-white shadow-card">
+            <MailIcon className="h-3.5 w-3.5 text-coupon drop-shadow-sm" />
             Contact
           </span>
-          <h1 className="mt-4 text-4xl font-black leading-[1.05] tracking-tight text-content sm:text-5xl">
-            {seo?.h1 || 'Contact Us'}
+          <h1 className="animate-fade-up animate-delay-100 mt-6 text-4xl font-black leading-[1.05] tracking-tight text-content sm:text-5xl">
+            {seo?.h1 ? <AccentedHeading text={seo.h1} /> : (
+              <>
+                Contact <span className="text-brand">Us</span>
+              </>
+            )}
           </h1>
-          <span aria-hidden="true" className="mt-6 block h-1 w-16 rounded-pill bg-accent" />
-          <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            A real person reads every message sent through this page. Whether you have spotted a price that is
-            out of date, you supply peptides and want to be indexed, or you need something handled on the
-            legal side, this is the fastest route to us.
+          <span
+            aria-hidden="true"
+            className="animate-fade-up animate-delay-100 mt-6 block h-1 w-20 rounded-pill bg-gradient-to-r from-accent to-accent-strong"
+          />
+          <p className="animate-fade-up animate-delay-200 mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+            A real person reads every message sent through this page. Spotted a price that is out of date,
+            supply peptides and want to be indexed, or need something handled on the legal side? This is the
+            fastest route to us.
           </p>
+          <ul className="animate-fade-up animate-delay-300 mt-7 flex flex-wrap gap-2">
+            {HERO_ASSURANCES.map((assurance) => (
+              <li
+                key={assurance}
+                className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface-raised px-3 py-1.5 text-xs font-bold text-muted shadow-card"
+              >
+                <CheckIcon className="h-3.5 w-3.5 shrink-0 text-accent-strong" />
+                {assurance}
+              </li>
+            ))}
+          </ul>
         </header>
 
         {/* Hairline between the intro and the working part of the page. */}
@@ -144,7 +171,7 @@ export default async function ContactPage() {
                   name="message"
                   required
                   rows={7}
-                  placeholder="If this is a pricing correction, include the compound, the supplier and a link to the page showing the right price."
+                  placeholder="Your message"
                   className={`${FIELD_CLASS} resize-y`}
                 />
               </div>

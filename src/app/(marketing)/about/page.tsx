@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, SUPPLIER_PAGE_AUTHOR } from '@/config/site';
+import { site } from '@/config/site';
 import { getAllOffers, getSuppliers } from '@/lib/repository';
 import { catalogueStats } from '@/lib/catalogue-stats';
 import { staticSeoPage } from '@/config/seo-pages';
@@ -8,12 +8,9 @@ import { pageMetadata } from '@/lib/seo-defaults';
 import { getSeoOverride, withSeo } from '@/lib/seo';
 import {
   ArrowRightIcon,
-  CheckBadgeIcon,
   FlaskIcon,
-  GlobeIcon,
   GridIcon,
   SearchIcon,
-  ShieldCheckIcon,
   StoreIcon,
   TagIcon,
 } from '@/components/icons/icons';
@@ -26,25 +23,6 @@ const PAGE = staticSeoPage('/about');
 export async function generateMetadata(): Promise<Metadata> {
   return withSeo(PAGE.path, pageMetadata(PAGE));
 }
-
-/** The rules we hold ourselves to, written so a reader can check whether we keep them. */
-const PRINCIPLES: { title: string; body: string; icon: React.ReactNode }[] = [
-  {
-    title: 'A real number or an empty space',
-    body: 'Every price carries the moment it was observed. Where we have none, the space stays blank, never an estimate or a placeholder.',
-    icon: <ShieldCheckIcon className="h-5 w-5" />,
-  },
-  {
-    title: 'Rank is never for sale',
-    body: 'Position follows cost per milligram and verification data. Paying to be listed buys presence in the directory and nothing more.',
-    icon: <CheckBadgeIcon className="h-5 w-5" />,
-  },
-  {
-    title: 'We index, we do not sell',
-    body: `${site.name} stocks nothing and ships nothing. Every purchase is between you and a third-party supplier.`,
-    icon: <GlobeIcon className="h-5 w-5" />,
-  },
-];
 
 /** How a supplier's own storefront price becomes one comparable number, in the order it happens. */
 const HOW_IT_WORKS: { title: string; body: string }[] = [
@@ -67,52 +45,42 @@ const HOW_IT_WORKS: { title: string; body: string }[] = [
 ];
 
 /** The main parts of the site, each linked, so a visitor (and a search engine) sees what is here. */
-const SITE_AREAS: { title: string; body: string; href: string; icon: React.ReactNode }[] = [
+const SITE_AREAS: { title: string; body: string; href: string; action: string; icon: React.ReactNode }[] = [
   {
     title: 'Compare prices per mg',
     body: 'Every supplier stocking a compound, ranked on cost per milligram.',
     href: '/',
+    action: 'Open the comparison',
     icon: <SearchIcon className="h-5 w-5" />,
   },
   {
     title: 'Browse suppliers',
     body: 'A profile per supplier: products, prices, shipping and certificates.',
     href: '/supplier',
+    action: 'View the directory',
     icon: <StoreIcon className="h-5 w-5" />,
   },
   {
     title: 'Find coupon codes',
     body: 'The current code for every supplier, with the date it was verified.',
     href: '/coupon',
+    action: 'See active codes',
     icon: <TagIcon className="h-5 w-5" />,
   },
   {
     title: 'Read the lab reports',
     body: 'Certificates of analysis, searchable by compound and by supplier.',
     href: '/coas',
+    action: 'Search certificates',
     icon: <FlaskIcon className="h-5 w-5" />,
   },
   {
     title: 'Use the free tools',
     body: 'Cost per mg, reconstitution maths and a certificate reader, with no sign-up.',
     href: '/tools',
+    action: 'Open the tools',
     icon: <GridIcon className="h-5 w-5" />,
   },
-  {
-    title: 'Get the Chrome extension',
-    body: 'Codes surfaced on supported supplier stores, applied in one click.',
-    href: '/extension',
-    icon: <GlobeIcon className="h-5 w-5" />,
-  },
-];
-
-/** Stated plainly, because the limits of this index matter as much as its contents. */
-const LIMITS: string[] = [
-  'We are not a laboratory. We did not commission the tests we link to.',
-  'We are not a regulator. A listing is an observation, never an accreditation.',
-  'We cannot tell you what is legal where you live.',
-  'We give no medical or protocol advice. Our calculators do arithmetic only.',
-  'We cannot resolve an order. No funds or stock pass through us.',
 ];
 
 /** One rhythm for every section opener on this page: eyebrow, heading, optional lede. */
@@ -247,121 +215,39 @@ export default async function AboutPage() {
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-7 text-muted">
-            Supplier pages are checked by {SUPPLIER_PAGE_AUTHOR.name}. Start with the{' '}
-            <Link href="/supplier" className="font-semibold text-brand hover:underline">
-              supplier directory
-            </Link>
-            , compare{' '}
-            <Link href="/" className="font-semibold text-brand hover:underline">
-              peptide prices per mg
-            </Link>{' '}
-            or read the{' '}
-            <Link href="/coas" className="font-semibold text-brand hover:underline">
-              published lab reports
-            </Link>
-            .
-          </p>
         </section>
 
         <section aria-labelledby="explore-heading" className="mt-16 sm:mt-24">
           <SectionHeading eyebrow="Explore" id="explore-heading">
             What you can do on <span className="text-accent">{site.name}</span>
           </SectionHeading>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SITE_AREAS.map((area) => (
-              <li key={area.href}>
+          <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SITE_AREAS.map((area, index) => (
+              <li key={area.href} className="animate-fade-up" style={{ animationDelay: `${100 + index * 70}ms` }}>
                 <Link
                   href={area.href}
-                  className="group flex h-full items-start gap-4 rounded-card border border-line bg-surface-raised p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface-raised p-6 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-accent/50 hover:shadow-lift"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-chip bg-accent-tint text-accent-strong transition-transform duration-200 group-hover:scale-110">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-strong transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-chip border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong text-white shadow-card">
                     {area.icon}
                   </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 font-black text-content group-hover:text-accent-strong">
-                      {area.title}
-                      <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">{area.body}</span>
+                  <span className="mt-5 block text-base font-black leading-snug tracking-tight text-content transition-colors group-hover:text-accent-strong">
+                    {area.title}
+                  </span>
+                  <span className="mt-2 block flex-1 text-sm leading-relaxed text-muted">{area.body}</span>
+                  <span aria-hidden="true" className="mt-5 block h-px w-full bg-line" />
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-micro font-bold uppercase text-accent-strong">
+                    {area.action}
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="principles-heading" className="mt-16 sm:mt-24">
-          <SectionHeading eyebrow="Non-negotiables" id="principles-heading">
-            How we keep this <span className="text-accent">honest</span>
-          </SectionHeading>
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {PRINCIPLES.map((principle) => (
-              <div
-                key={principle.title}
-                className="flex flex-col rounded-card border border-line bg-surface-raised p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift sm:p-7"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-chip bg-accent-tint text-accent-strong shadow-sm">
-                  {principle.icon}
-                </span>
-                <h3 className="mt-5 text-lg font-black leading-snug text-content">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{principle.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Stating the limits is part of being trustworthy, not a disclaimer bolted on. */}
-        <section
-          aria-labelledby="limits-heading"
-          className="mt-16 rounded-panel border border-line bg-surface-raised p-6 shadow-card sm:mt-24 sm:p-10"
-        >
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-12">
-            <div className="lg:col-span-2">
-              <p className="eyebrow">Being straight with you</p>
-              <h2 id="limits-heading" className="mt-3 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl">
-                What this site <span className="text-accent">cannot</span> do
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-muted">
-                An index is only useful if you know where its authority ends. Ours ends here.
-              </p>
-              <Link
-                href="/disclaimer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"
-              >
-                Read the full disclaimers
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            </div>
-            {/* A divided list rather than five bordered cards: these are one set of
-                caveats, and five separate boxes read as five separate warnings. */}
-            <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:col-span-3">
-              {LIMITS.map((limit) => (
-                <li key={limit} className="flex items-start gap-3 p-4 text-sm leading-relaxed text-muted">
-                  <span aria-hidden="true" className="mt-2 h-1 w-3 shrink-0 rounded-pill bg-accent" />
-                  {limit}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="mx-auto mt-16 max-w-3xl rounded-panel border border-line bg-surface-raised p-8 text-center shadow-card sm:mt-20 sm:p-10">
-          <h2 className="text-xl font-black tracking-tight text-content sm:text-2xl">
-            Found something wrong? <span className="text-accent">Tell us.</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-muted sm:text-base">
-            A stale price or a missing certificate is a bug, and we treat it like one. Reach a real person
-            on the{' '}
-            <Link href="/contact" className="font-semibold text-brand hover:underline">
-              contact page
-            </Link>{' '}
-            or at{' '}
-            <a href={`mailto:${site.contactEmail}`} className="font-semibold text-brand hover:underline">
-              {site.contactEmail}
-            </a>
-            .
-          </p>
         </section>
 
       </div>

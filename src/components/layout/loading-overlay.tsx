@@ -16,13 +16,21 @@ const TICK_MS = 90;
  * the bar eases towards this ceiling and only reaches 100% when the navigation
  * actually completes. It never claims to be finished before it is.
  */
-const CEILING = 92;
+const CEILING = 99;
+/** Below this much remaining, the bar switches from the fast sweep to a crawl. */
+const CRAWL_FROM_REMAINING = 20;
 
 function nextPercent(current: number): number {
   const remaining = CEILING - current;
-  if (remaining <= 0) return CEILING;
-  // Decelerating: fast at first, slower the closer it gets to the ceiling.
-  return Math.min(CEILING, current + Math.max(0.6, remaining * 0.16));
+  if (remaining <= 0.05) return CEILING;
+  // Two speeds on purpose. One decelerating curve with a step floor reaches
+  // its ceiling in about a second and then sits there, which is what read as
+  // a bar frozen mid-load on any route slower than that. The sweep still
+  // covers most of the bar quickly, then a crawl keeps the number climbing
+  // for several more seconds so a slow route never looks stalled.
+  const step =
+    remaining > CRAWL_FROM_REMAINING ? remaining * 0.18 : Math.max(0.12, remaining * 0.045);
+  return Math.min(CEILING, current + step);
 }
 
 export function LoadingOverlay({ active }: { active: boolean }) {
@@ -80,7 +88,7 @@ export function LoadingOverlay({ active }: { active: boolean }) {
       <div className="flex w-56 flex-col gap-2.5">
         <div className="h-1.5 w-full overflow-hidden rounded-pill bg-surface-sunken">
           <div
-            className="h-full rounded-pill bg-brand transition-[width] duration-200 ease-out"
+            className="nav-progress-fill h-full rounded-pill bg-brand transition-[width] duration-200 ease-out"
             style={{ width: `${rounded}%` }}
           />
         </div>

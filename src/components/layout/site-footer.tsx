@@ -15,7 +15,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-shell px-4 py-16">
         <div className="flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10">
           <h2 className="max-w-2xl text-[clamp(2.25rem,6vw,4rem)] leading-[0.95] text-content">
-            Priced <span className="text-brand">per mg.</span>
+            Compare before <span className="text-brand">buying.</span>
           </h2>
           <a
             href={`mailto:${site.contactEmail}`}

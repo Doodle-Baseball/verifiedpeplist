@@ -84,7 +84,7 @@ const config: Config = {
       },
       // A deliberately tight scale with only three real values: 18px for big
       // containers, 10px for interactive elements, and a full pill for hero
-      // CTAs. Nothing else — arbitrary radii are what make a design look
+      // CTAs. Nothing else, because arbitrary radii are what make a design look
       // templated rather than drawn.
       borderRadius: { card: '24px', panel: '24px', pill: '9999px', chip: '14px', box: '24px', bar: '14px' },
       // Exact-pixel gutters requested for the newsletter panel and the boxed footer,

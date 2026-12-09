@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, IBM_Plex_Mono } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { site } from '@/config/site';
@@ -25,10 +25,17 @@ const archivo = Archivo({
   display: 'swap',
 });
 
-/** Data type: scores, codes, metadata and the uppercase eyebrow labels. */
-const plexMono = IBM_Plex_Mono({
+/**
+ * Data type: prices, scores, codes, metadata and the uppercase labels in the
+ * header and the eyebrows. Monospace on purpose, because a column of prices
+ * only lines up when every digit is the same width.
+ *
+ * JetBrains Mono over IBM Plex Mono: a taller x-height and more open counters,
+ * which is what small uppercase labels at 11px need, and a variable font, so
+ * one file covers every weight instead of four separate downloads.
+ */
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
   creator: site.publisher,
   publisher: site.publisher,
   // No `icons` block on purpose. Pointing at /favicon.png emitted a plain,
-  // unhashed URL, and next.config caches that path for 30 days — so a new
+  // unhashed URL, and next.config caches that path for 30 days, so a new
   // favicon could never reach anyone who had already loaded the old one.
   // src/app/icon.png and apple-icon.png are picked up by Next's file
   // convention instead, which appends a content hash and cache-busts itself.
@@ -50,7 +57,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${archivo.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col" suppressHydrationWarning>
         {/* Bitdefender's browser extension stamps `bis_skin_checked` onto every div before React hydrates,
             so React reports a mismatch for each one. Stripping the attribute as it appears keeps the

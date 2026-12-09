@@ -31,7 +31,7 @@ export function StarRating({
           <StarIcon className={cn(starClassName, 'fill-current text-line')} />
           <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
             {/* text-rating first so a caller's starClassName can recolour the
-                fill — the reviews panel overrides it to the brand green. */}
+                fill. The reviews panel overrides it to the brand green. */}
             <StarIcon className={cn('fill-current text-rating', starClassName)} />
           </span>
         </span>
