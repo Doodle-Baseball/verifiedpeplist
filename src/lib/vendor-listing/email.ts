@@ -93,14 +93,14 @@ ${row('Submitted', escapeHtml(new Date(request.createdAt).toUTCString()))}
 ${row('Plan', `${escapeHtml(plan.name)} (${formatPlanPrice(plan)}/${plan.interval === 'month' ? 'mo' : 'yr'})`)}
 ${row('Brand name', escapeHtml(request.organizationName))}
 ${row('Contact email', `<a href="mailto:${escapeHtml(request.email)}">${escapeHtml(request.email)}</a>`)}
-${row('Contact number', request.contactNumber ? escapeHtml(request.contactNumber) : '—')}
+${row('Contact number', request.contactNumber ? escapeHtml(request.contactNumber) : 'Not provided')}
 ${row('Website', link(request.websiteUrl))}
-${row('Affiliate sign-up', request.affiliateSignupUrl ? link(request.affiliateSignupUrl) : '—')}
-${row('COA page', request.coaPageUrl ? link(request.coaPageUrl) : '—')}
+${row('Affiliate sign-up', request.affiliateSignupUrl ? link(request.affiliateSignupUrl) : 'Not provided')}
+${row('COA page', request.coaPageUrl ? link(request.coaPageUrl) : 'Not provided')}
 ${row('Commission', formatPercent(request.commissionPercent))}
 ${row('Customer discount', formatPercent(request.customerDiscountPercent))}
 ${request.message ? row('Anything else', escapeHtml(request.message).replace(/\n/g, '<br>')) : ''}
-${row('Payment method', request.paymentMethod ? escapeHtml(PAYMENT_METHOD_LABEL[request.paymentMethod]) : '—')}
+${row('Payment method', request.paymentMethod ? escapeHtml(PAYMENT_METHOD_LABEL[request.paymentMethod]) : 'Not provided')}
 ${row('Payment', 'Screenshot attached, not verified yet')}
 ${row('Listing', 'Awaiting review')}
 </table>`;

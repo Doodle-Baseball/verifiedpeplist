@@ -461,9 +461,22 @@ export function VendorListingForm({ paymentDetails }: { paymentDetails: VendorPa
               </p>
 
               {availableMethods.length === 0 ? (
-                <p role="alert" className="mt-6 rounded-card border border-warn/30 bg-warn/5 px-4 py-3 text-sm font-semibold text-content">
-                  Online payment details are not available right now. Please email us and we will send them to you.
-                </p>
+                <div role="alert" className="mt-6 rounded-card border border-warn/40 bg-warn/10 px-5 py-4">
+                  <p className="text-sm font-black text-content">Payment details are not online at the moment</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    Email us and we will send you the Bitcoin address or PayPal address, usually within{' '}
+                    {VENDOR_LISTING_CONTACT.responseWindow}. Your brand details above are not lost: send them
+                    again in the reply and we will set the listing up from there.
+                  </p>
+                  <a
+                    href={`mailto:${VENDOR_LISTING_CONTACT.email}?subject=${encodeURIComponent(
+                      `Listing payment details${brandName ? ` for ${brandName}` : ''}`,
+                    )}`}
+                    className="mt-3 inline-flex items-center gap-2 rounded-pill bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-strong"
+                  >
+                    Email {VENDOR_LISTING_CONTACT.email}
+                  </a>
+                </div>
               ) : null}
 
               <div className="mt-6 rounded-panel border border-line bg-surface-raised p-5 shadow-card sm:p-6">
@@ -477,11 +490,11 @@ export function VendorListingForm({ paymentDetails }: { paymentDetails: VendorPa
                         <label
                           key={option}
                           className={cn(
-                            'relative flex flex-col items-center justify-center gap-1 rounded-card border px-4 py-4 text-center text-base font-bold transition-all duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2',
+                            'relative flex flex-col items-center justify-center gap-1 rounded-card border px-4 py-4 text-center text-base font-bold transition-[border-color,background-color,box-shadow,color] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2',
                             available ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
                             selected
                               ? 'border-accent bg-accent text-white shadow-lift'
-                              : 'border-line bg-surface text-content hover:-translate-y-0.5 hover:border-brand',
+                              : 'border-line bg-surface text-content hover:border-brand hover:shadow-card',
                           )}
                         >
                           <input

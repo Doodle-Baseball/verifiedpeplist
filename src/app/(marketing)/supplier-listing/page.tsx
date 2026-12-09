@@ -6,11 +6,9 @@ import { getSuppliers } from '@/lib/repository';
 import { getPaymentDetails } from '@/lib/vendor-listing/payment-details';
 import { ListingHero } from '@/components/vendor-listing/listing-hero';
 import { ListingBenefits } from '@/components/vendor-listing/listing-benefits';
-import { ListingJourney } from '@/components/vendor-listing/listing-journey';
 import { VendorListingPlans } from '@/components/vendor-listing/vendor-listing-plans';
-import { ListingHowItWorks } from '@/components/vendor-listing/listing-how-it-works';
 import { VendorListingForm } from '@/components/vendor-listing/vendor-listing-form';
-import { ListingDisclaimer, ListingFootnote } from '@/components/vendor-listing/listing-disclaimer';
+import { ListingDisclaimer } from '@/components/vendor-listing/listing-disclaimer';
 import { ListingFaq } from '@/components/vendor-listing/listing-faq';
 import { PageSeo } from '@/components/seo/page-seo';
 import { ScrollReveal } from '@/components/vendor-listing/scroll-reveal';
@@ -32,11 +30,9 @@ export default async function VendorListingPage() {
       {/* Full width, edge to edge; everything below sits in the site's usual column. */}
       <ListingHero heading={seo?.h1 || null} supplierCount={suppliers.length} />
 
-      <div className="mx-auto mt-16 max-w-shell space-y-20 px-4 sm:mt-20 sm:space-y-24">
+      <div className="mx-auto mt-6 max-w-shell space-y-12 px-4 sm:mt-8 sm:space-y-16">
         <ListingBenefits />
-        <ListingJourney />
         <VendorListingPlans />
-        <ListingHowItWorks />
 
         <section id="apply" aria-labelledby="apply-heading" className="scroll-mt-20 sm:scroll-mt-24">
           <h2 id="apply-heading" className="sr-only">
@@ -52,7 +48,6 @@ export default async function VendorListingPage() {
           <div data-reveal>
             <ListingFaq path={PAGE.path} />
           </div>
-          <ListingFootnote />
         </div>
       </div>
       <ScrollReveal />
