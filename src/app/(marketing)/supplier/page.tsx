@@ -125,7 +125,7 @@ export default async function SuppliersPage({
             Supplier directory
           </span>
 
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-none tracking-tight text-content sm:text-6xl lg:text-7xl">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
             {seo?.h1 ? (
               seo.h1
             ) : (
