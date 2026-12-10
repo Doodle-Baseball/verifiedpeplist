@@ -1,4 +1,4 @@
-# robots.txt for https://www.verifiedpeplist.com
+# robots.txt for https://verifiedpeplist.com
  
 User-agent: *
 Allow: /
@@ -23,4 +23,4 @@ Disallow: /suppliers/*pq=
 Disallow: /coas?
 
 # Generated at /sitemap.xml from the pages that are actually indexable.
-Sitemap: https://www.verifiedpeplist.com/sitemap.xml
+Sitemap: https://verifiedpeplist.com/sitemap.xml
