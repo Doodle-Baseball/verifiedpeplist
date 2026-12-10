@@ -819,7 +819,7 @@
 }
 
 /* Supplier listing page: hero chips bob gently, and the backlink line in the
-   "what you get" card flows from PepLookup to the brand. Off for reduced motion. */
+   "what you get" card flows from VerifiedPepList to the brand. Off for reduced motion. */
 @keyframes listing-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
