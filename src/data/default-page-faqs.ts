@@ -53,23 +53,35 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
   '/': [
     {
       question: `What is ${site.name}?`,
-      answer: `${site.name} is an independent price-comparison tool for research compounds. We collect publicly listed prices, pack sizes and certificates of analysis from third-party suppliers and present them side by side, normalised to cost per milligram so listings of different sizes can be compared fairly.`,
+      answer: `${site.name} is a research peptide price comparison site. It brings supplier listings, prices, cost-per-milligram figures, published certificates of analysis, coupon codes and a set of research calculators together, so comparing suppliers does not mean opening a dozen catalogues side by side.`,
     },
     {
-      question: `Does ${site.name} sell anything?`,
-      answer: `No. We do not manufacture, sell, store or ship any product. Every purchase happens directly between you and the supplier, on the supplier's own site, under their terms. Questions about an order, payment, delivery or product quality go to that supplier, not to us.`,
+      question: `Where can I compare peptide prices?`,
+      answer: `Choose a compound on ${site.name} and open its comparison page. It lists the suppliers that stock it with their vial sizes, listed prices and cost per milligram, so listings of different sizes line up on one scale.`,
     },
     {
-      question: 'How current are the prices shown?',
-      answer: `Every price carries the time it was last observed, and that timestamp is the honest limit of what we can promise: the figure was correct when we recorded it, not necessarily at the moment you read it. Always confirm the current price and availability on the supplier's own page before buying.`,
+      question: `How do I compare peptide prices from different suppliers?`,
+      answer: `Start with the same compound and the same amount. Divide each listed price by the total milligrams in the product to get the price per mg, then read the supporting product information and any published laboratory report. Confirm the current price with the supplier before ordering, because a listing can change after it was last observed.`,
     },
     {
-      question: 'What does "lab verified" mean here?',
-      answer: `It means the supplier publishes a certificate of analysis we can open and link to. We do not operate a laboratory and do not commission testing ourselves. A COA describes one batch at one point in time, so treat it as evidence to read critically rather than a guarantee.`,
+      question: `What is a peptide COA?`,
+      answer: `A certificate of analysis reports laboratory findings for a tested material. It may cover the compound, the test methods, a purity result, identity and batch details. What it contains varies by report, and a COA on its own does not establish that a product is of good quality or safe.`,
     },
     {
-      question: 'How does the site make money, and does that affect rankings?',
-      answer: `Some outbound links are affiliate links, meaning we may earn a commission if you buy through them at no extra cost to you. Commission never changes the price you pay and never changes where a supplier appears: ordering follows the numbers and the filters you choose. There is no paid placement.`,
+      question: `Does ${site.name} sell peptides?`,
+      answer: `No. ${site.name} is a research and comparison resource. Its listings link out to supplier websites, where the product information and any transaction belong to the supplier.`,
+    },
+    {
+      question: `Can I find peptide coupon codes on ${site.name}?`,
+      answer: `Yes. The coupon directory collects the offers suppliers currently publish. Codes and their terms change without notice, so check the code still applies and read the final price at the supplier before relying on a discount.`,
+    },
+    {
+      question: `Is the lowest peptide price always the best value?`,
+      answer: `Not necessarily. Price per milligram compares cost, and nothing else. It says nothing about purity, identity or quality. Weigh the quantity listed, the testing documentation available and the supplier information separately from the figure.`,
+    },
+    {
+      question: `Are the listed research peptides approved for human use?`,
+      answer: `No. A supplier listing does not establish regulatory approval, and a published certificate of analysis does not establish that a product is safe or appropriate for human use. Everything listed here is for laboratory research only, not for human or animal consumption.`,
     },
   ],
 
