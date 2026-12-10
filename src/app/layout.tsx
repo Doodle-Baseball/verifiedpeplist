@@ -51,9 +51,13 @@ export const metadata: Metadata = {
   authors: [{ name: site.publisher }],
   creator: site.publisher,
   publisher: site.publisher,
-  // Bing Webmaster Tools ownership check. The token identifies the property,
-  // not an account, so it is safe in the markup it has to be served in.
-  verification: { other: { 'msvalidate.01': '3E673393D34B5A2EEDE46061E7D23FFE' } },
+  // Ownership checks for Search Console and Bing Webmaster Tools. Each token
+  // identifies the property, not an account, and only works by being readable
+  // in the served HTML, so neither is a secret.
+  verification: {
+    google: 'WDs_5crj3PQ2b78Xa-p_VkeROeSjzT_gE1KCBJlXw5k',
+    other: { 'msvalidate.01': '3E673393D34B5A2EEDE46061E7D23FFE' },
+  },
   // No `icons` block on purpose. Pointing at /favicon.png emitted a plain,
   // unhashed URL, and next.config caches that path for 30 days, so a new
   // favicon could never reach anyone who had already loaded the old one.
