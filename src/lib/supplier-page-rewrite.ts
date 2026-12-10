@@ -88,7 +88,7 @@ export function joinList(items: readonly string[]): string {
 export function rewriteSeoTitle(f: RewriteFacts): string {
   const parts = ['Prices', ...(f.coaCount > 0 ? ['COAs'] : []), ...(f.coupon ? ['Coupon Code'] : [])];
   const joined = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} & ${parts[parts.length - 1]}` : parts[0]!;
-  return `${f.name} ${joined} | ${site.name}`;
+  return `${f.name} ${joined} | ${site.titleBrand}`;
 }
 
 export function rewriteSeoDescription(f: RewriteFacts): string {

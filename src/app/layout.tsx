@@ -41,7 +41,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} | Compare Peptide Prices by Cost per mg`, template: `%s | ${site.name}` },
+  title: { default: `${site.titleBrand} | Compare Peptide Prices by Cost per mg`, template: `%s | ${site.titleBrand}` },
   description: site.description,
   metadataBase: new URL(`https://${site.domain}`),
   // Name only: a `url` here makes Next emit <link rel="author" href="…"> as well.

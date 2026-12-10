@@ -6,7 +6,7 @@ import { NotFoundContent } from '@/components/layout/not-found-content';
 import { site } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: `Page not found | ${site.name}`,
+  title: `Page not found | ${site.titleBrand}`,
   description: 'The page you were looking for could not be found.',
   // A 404 should never be indexed as a real destination.
   robots: { index: false, follow: true },

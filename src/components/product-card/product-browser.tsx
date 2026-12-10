@@ -201,8 +201,8 @@ export function ProductBrowser({ products, facets }: { products: ProductCardData
       </div>
       </div>
 
-      {/* mt-5 (20px) on mobile: 20px less than the mt-10 kept from sm up. */}
-      <section className="mx-auto mt-5 max-w-shell px-4 pb-4 sm:mt-10">
+      {/* The count follows straight on from the search panel; 20px tighter than the step above. */}
+      <section className="mx-auto mt-0 max-w-shell px-4 pb-4 sm:mt-5">
         <p className="mb-5 text-sm font-semibold text-muted">
           {sorted.length} compound{sorted.length === 1 ? '' : 's'}
         </p>

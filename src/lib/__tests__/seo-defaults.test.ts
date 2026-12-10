@@ -7,13 +7,13 @@ const NAMES = ['IDUN Peptides', 'Pure Amino', 'BioPeptide Technologies', 'A', 'E
 describe('supplier page defaults', () => {
   it('uses the prices-per-mg template, claiming COAs and a coupon only when the supplier has them', () => {
     const full = supplierSeoDefaults({ slug: 'purgo-labs', name: 'Purgo Labs', coupon: { code: 'X' } }, { productCount: 24, coaCount: 3 });
-    expect(full.title).toBe('Purgo Labs: Prices per mg, COAs & Coupon | VerifiedPepList');
+    expect(full.title).toBe('Purgo Labs: Prices per mg, COAs & Coupon | Verified Pep List');
     expect(full.description).toBe(
       'Compare Purgo Labs prices per mg across 24 products, see published COAs and get the latest Purgo Labs coupon code.',
     );
 
     const bare = supplierSeoDefaults({ slug: 'x', name: 'Purgo Labs', coupon: null }, { productCount: 1, coaCount: 0 });
-    expect(bare.title).toBe('Purgo Labs: Prices per mg | VerifiedPepList');
+    expect(bare.title).toBe('Purgo Labs: Prices per mg | Verified Pep List');
     expect(bare.description).not.toMatch(/COA|coupon/i);
   });
 

@@ -91,7 +91,9 @@ const config: Config = {
       // kept as tokens (rather than arbitrary `[100px]` values) so they stay reusable.
       // '30' is '100' cut by 70%, for the footer's margin after it read as too wide.
       // 'vial' is the square the compound pages show their vial artwork in.
-      spacing: { '30': '30px', '100': '100px', vial: '336px' },
+      // '15' fills the gap between the scale's 56px and 64px, so the hero can drop
+      // exactly 20px from pt-20 without an arbitrary value.
+      spacing: { '15': '60px', '30': '30px', '100': '100px', vial: '336px' },
       fontFamily: {
         sans: ['var(--font-body)', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
         display: ['var(--font-display)', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],

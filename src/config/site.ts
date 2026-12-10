@@ -2,9 +2,11 @@ export const site = {
   name: 'VerifiedPepList',
   /** Rendered as two tones in the wordmark. */
   nameParts: { lead: 'Verified', tail: 'PepList' },
-domain: 'www.verifiedpeplist.com',
+domain: 'verifiedpeplist.com',
   /** Named as author and publisher in page metadata and structured data. */
   publisher: 'Verified Pep List',
+  /** The brand as it reads in a meta title, spaced for search results. */
+  titleBrand: 'Verified Pep List',
   contactEmail: 'info@verifiedpeplist.com',
   /** Display form; `whatsappUrl` below builds the wa.me link from it. */
   whatsapp: '+1 260 218 1154',

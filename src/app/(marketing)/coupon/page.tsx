@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo-defaults';
 import { getSeoOverride, withSeo } from '@/lib/seo';
 import { getAllOffers, getSuppliers } from '@/lib/repository';
 import { CouponBrowser, type CouponVendor } from '@/components/coupons/coupon-browser';
-import { ShieldCheckIcon, StarIcon, TagIcon } from '@/components/icons/icons';
+import { CopyIcon, ShieldCheckIcon, StarIcon, TagIcon } from '@/components/icons/icons';
 import { PageFaqSection } from '@/components/faq/page-faq-section';
 import { PageSeo } from '@/components/seo/page-seo';
 import { compareCouponVendors, DEFAULT_COUPON_SORT } from '@/components/coupons/coupon-sort';
@@ -32,6 +32,29 @@ function mostCommon(values: readonly number[]): number {
   for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]![0];
 }
+
+/**
+ * Using a code, in the order it happens. The saving is applied by the supplier,
+ * so the last step is the visitor's own check rather than something we promise.
+ */
+const USE_STEPS: readonly { title: string; detail: string }[] = [
+  {
+    title: 'Copy the code',
+    detail: 'Tap a code in the list above to copy it, and note the supplier it belongs to.',
+  },
+  {
+    title: 'Open the supplier',
+    detail: 'Follow the link to the supplier’s own site and add what you are comparing to the basket.',
+  },
+  {
+    title: 'Paste it at checkout',
+    detail: 'Enter the code in the discount or promo field. The supplier applies the saving, not us.',
+  },
+  {
+    title: 'Check the total',
+    detail: 'Confirm the lower total shows in your cart before you pay, along with any terms the code carries.',
+  },
+];
 
 export default async function CouponsPage() {
   const [seo, suppliers, offers] = await Promise.all([
@@ -64,7 +87,7 @@ export default async function CouponsPage() {
   const percents = vendors.map((vendor) => vendor.coupon.percentOff);
   const discountSummary =
     percents.length > 1
-      ? `The codes on this page run from ${Math.min(...percents)}% to ${Math.max(...percents)}% off, and ${mostCommon(percents)}% is the most common. `
+      ? `The verified peptides coupon codes on this page range from ${Math.min(...percents)}% to ${Math.max(...percents)}% off, and ${mostCommon(percents)}% is the most common. `
       : '';
   const couponItems = [...vendors].sort(compareCouponVendors(DEFAULT_COUPON_SORT)).map((vendor) => ({
     name: vendor.name,
@@ -88,11 +111,11 @@ export default async function CouponsPage() {
           <ThemedHeading text={seo?.h1 ?? 'Supplier coupon codes'} />
         </h1>
         <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-          The discount codes we list for {vendors.length} peptide suppliers, each with its percentage and the supplier
-          it works at. Copy a code
+          Every verified peptides coupon code we list for {vendors.length} research suppliers, each with its discount
+          and the supplier it works at. Copy a code, then enter it at checkout
           {/* Laptop widths and up break here, so the two sentences split evenly over two lines. */}
-          <br className="hidden xl:inline" /> here and enter it when you check out on the supplier&rsquo;s site.{' '}
-          {site.name} never takes the order or the payment.
+          <br className="hidden xl:inline" /> on the supplier&rsquo;s site. {site.name} never takes the order or the
+          payment.
         </p>
 
         {vendors.length === 0 ? (
@@ -111,7 +134,7 @@ export default async function CouponsPage() {
               <TagIcon className="h-5 w-5" />
             </span>
             <h2 className="text-2xl font-black leading-tight text-content sm:text-3xl">
-              Research Peptide Coupon Codes and <span className="italic text-accent">Discount Codes</span>
+              Verified Peptides Coupon Codes and <span className="italic text-accent">Discount Codes</span>
             </h2>
           </div>
           <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
@@ -128,7 +151,7 @@ export default async function CouponsPage() {
               <ShieldCheckIcon className="h-5 w-5" />
             </span>
             <h2 className="text-2xl font-black leading-tight text-content sm:text-3xl">
-              How We List Peptide <span className="italic text-accent">Coupon Codes</span>
+              How We Verify Each Peptides <span className="italic text-accent">Coupon Code</span>
             </h2>
           </div>
           <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
@@ -147,6 +170,38 @@ export default async function CouponsPage() {
               contact page and we&rsquo;ll check the listing again.
             </p>
           </div>
+        </section>
+
+        {/* The steps a code actually goes through, as an ordered list so the
+            sequence survives without the styling. Same panel as the two above. */}
+        <section
+          aria-labelledby="how-to-use-heading"
+          className="mt-10 rounded-panel border border-line bg-surface-raised p-5 shadow-card sm:p-8"
+        >
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-accent-tint text-accent-strong">
+              <CopyIcon className="h-5 w-5" />
+            </span>
+            <h2 id="how-to-use-heading" className="text-2xl font-black leading-tight text-content sm:text-3xl">
+              How to Use a Verified Peptides <span className="italic text-accent">Coupon Code</span>
+            </h2>
+          </div>
+          <ol className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {USE_STEPS.map((step, index) => (
+              <li key={step.title} className="flex gap-4 rounded-card border border-line bg-surface p-4 sm:p-5">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-chip border-2 border-coupon bg-gradient-to-b from-accent to-accent-strong font-mono text-sm font-black text-white shadow-card"
+                >
+                  {index + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-black text-content">{step.title}</span>
+                  <span className="mt-1.5 block text-sm leading-relaxed text-muted">{step.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <PageFaqSection path="/coupon" className="mt-14" />

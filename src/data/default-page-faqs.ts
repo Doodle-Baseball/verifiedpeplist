@@ -110,24 +110,24 @@ export const DEFAULT_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
 
   '/coupon': [
     {
-      question: 'How do I use a coupon code from this page?',
-      answer: `Tap the code to copy it, then paste it into the discount or promo field at checkout on the supplier's own site. Codes are applied by the supplier, not by ${site.name}, so the discount appears in their checkout rather than here.`,
+      question: 'How do I use a verified peptides coupon code?',
+      answer: `Copy the code, then paste it into the discount or promo field when you check out on the supplier's site. The supplier applies the saving, not ${site.name}, so you'll see the lower total in their checkout.`,
     },
     {
-      question: 'Are the prices on the site already discounted?',
-      answer: `Where a supplier runs a sitewide code, product prices across the site are shown with that discount applied, and the code is displayed alongside so you know which one earns that price. You still have to enter the code at checkout for it to take effect.`,
+      question: 'Is every verified peptides coupon code tested?',
+      answer: `Codes we have tested show the date of the last check on their coupon page. A code without a date is listed but not yet tested by us. Either way, confirm the saving appears in your cart before you pay.`,
     },
     {
-      question: 'Why is a code not working?',
-      answer: `Codes expire, get withdrawn, or carry conditions the supplier sets, such as first-time customers only, minimum order values or exclusions on certain products. We track codes as suppliers publish them, but the supplier controls whether a code is live. Let us know and we will recheck it.`,
+      question: 'Why is a peptide discount code not working?',
+      answer: `The supplier may have changed or ended it, or it may need a minimum order, apply only to new customers, or exclude some products. Check the code was pasted without spaces, and tell us through the contact page so we can recheck it.`,
     },
     {
-      question: 'Do you get paid when I use a code?',
-      answer: `Sometimes. Some codes are tied to affiliate links, meaning we may earn a commission if you buy through them, at no extra cost to you. It does not change the price you pay or which codes we list.`,
+      question: 'Do these codes work on BPC-157, retatrutide and other compounds?',
+      answer: `Most codes on this page are sitewide, so they apply to every product in the basket, including BPC-157, retatrutide and tirzepatide. Some suppliers exclude sale items or bundles, so check your cart total before paying.`,
     },
     {
-      question: 'How are the coupons ordered?',
-      answer: `By default the largest discount leads. Because many suppliers run the same headline percentage, you can also sort by catalogue size or alphabetically to find a code from a supplier that actually stocks what you are comparing.`,
+      question: 'What is the biggest peptide coupon code right now?',
+      answer: `Codes on this page currently range from 5% to 30% off. Sort the list by Biggest discount to see the highest active code. Then compare price per mg, because a bigger discount doesn't always mean the lowest final price.`,
     },
   ],
 
