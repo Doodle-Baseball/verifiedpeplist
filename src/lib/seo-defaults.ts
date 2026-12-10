@@ -66,7 +66,7 @@ function distinctKeywords(keywords: readonly string[]): string[] {
 export function compoundSeoDefaults(compound: { slug: string; name: string }): SeoDefaults {
   return {
     path: `/product/${compound.slug}`,
-    title: `${compound.name} | Compare Prices, Suppliers & COA | ${site.name}`,
+    title: `${compound.name} | Compare Prices, Suppliers & COA | ${site.titleBrand}`,
     description: `Compare ${compound.name} prices per mg across verified suppliers, with stock status, shipping and lab-verification data.`,
     h1: compound.name,
   };
@@ -100,10 +100,10 @@ export function supplierSeoDefaults(
   return {
     path: `/supplier/${supplier.slug}`,
     title: firstWithin(MAX_TITLE_CHARACTERS, [
-      `${name}: ${joined} | ${site.name}`,
-      `${name}: Prices per mg${hasCoas ? ' & COAs' : ''} | ${site.name}`,
-      `${name} Prices per mg | ${site.name}`,
-      `${name} | ${site.name}`,
+      `${name}: ${joined} | ${site.titleBrand}`,
+      `${name}: Prices per mg${hasCoas ? ' & COAs' : ''} | ${site.titleBrand}`,
+      `${name} Prices per mg | ${site.titleBrand}`,
+      `${name} | ${site.titleBrand}`,
     ]),
     description: firstWithin(MAX_DESCRIPTION_CHARACTERS, [
       atLeastMinimum(sentence, `Prices are read from ${name}'s own product pages.`),

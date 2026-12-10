@@ -47,7 +47,7 @@ describe('the rewritten American Peptides page', () => {
   });
 
   it('uses the agreed title and a description within 155 characters', () => {
-    expect(rewriteSeoTitle(AP)).toBe('American Peptides Prices, COAs & Coupon Code | VerifiedPepList');
+    expect(rewriteSeoTitle(AP)).toBe('American Peptides Prices, COAs & Coupon Code | Verified Pep List');
     expect(rewriteSeoTitle(AP).length).toBeLessThanOrEqual(60);
     expect(rewriteSeoDescription(AP)).toBe(
       'American Peptides lists 53 products across 29 compounds, with COAs on 47. Compare prices per mg and use code peplookup for 10% off.',
@@ -74,7 +74,7 @@ describe('the rewritten American Peptides page', () => {
 
   it('leaves out what it cannot state: no coupon, no COAs, no rating', () => {
     const bare = { ...AP, coupon: null, coaCount: 0, rating: null, foundedYear: null, paymentMethods: [] };
-    expect(rewriteSeoTitle(bare)).toBe('American Peptides Prices | VerifiedPepList');
+    expect(rewriteSeoTitle(bare)).toBe('American Peptides Prices | Verified Pep List');
     expect(rewriteCouponText(bare)).toBeNull();
     expect(everyText(bare)).not.toMatch(/coupon code\?|COAs linked|Public rating|started selling/);
     expect(rewriteFaqs(bare)).toHaveLength(1);
