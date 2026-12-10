@@ -68,7 +68,7 @@ export function ReviewManager({ vendors }: { vendors: VendorReviewSummary[] }) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'peplookup-vendor-reviews-template.csv';
+    link.download = 'verifiedpeplist-vendor-reviews-template.csv';
     link.click();
     URL.revokeObjectURL(url);
   }

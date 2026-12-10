@@ -104,7 +104,7 @@ const config: Config = {
         // For the mini watchlist-count badge, smaller than `micro`, so it still fits the h-4 pill.
         nano: ['0.5625rem', { lineHeight: '0.75rem', letterSpacing: '0.02em' }],
         micro: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.06em' }],
-        // Exact 130px requested for the "PEPLOOKUP" loading-screen wordmark on laptop-size
+        // Exact 130px requested for the loading-screen wordmark on laptop-size
         // screens and up; smaller breakpoints use the ordinary type scale instead.
         splash: ['130px', { lineHeight: '1', letterSpacing: '-0.02em' }],
       },
