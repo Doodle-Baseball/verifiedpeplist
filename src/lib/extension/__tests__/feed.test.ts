@@ -6,7 +6,7 @@ import {
   type SupplierExtensionSettings,
 } from '../feed';
 
-const ORIGIN = 'https://www.verifiedpeplist.com';
+const ORIGIN = 'https://verifiedpeplist.com';
 
 function supplier(overrides: Partial<ExtensionFeedSupplierSource> & { slug: string }): ExtensionFeedSupplierSource {
   return {
@@ -60,8 +60,8 @@ describe('buildExtensionFeed', () => {
           domains: ['purgolabs.com'],
           discount: '15% Off Sitewide',
           code: 'PEPLOOKUP',
-          offerUrl: 'https://www.verifiedpeplist.com/go?to=purgo-labs&src=extension',
-          profileUrl: 'https://www.verifiedpeplist.com/supplier/purgo-labs',
+          offerUrl: 'https://verifiedpeplist.com/go?to=purgo-labs&src=extension',
+          profileUrl: 'https://verifiedpeplist.com/supplier/purgo-labs',
           logoUrl: 'https://cdn.example.com/purgo.png',
           trustpilot: { rating: 4.7, reviews: 120 },
         },
@@ -168,7 +168,7 @@ describe('buildExtensionFeed', () => {
     const bySlug = new Map(feed.suppliers.map((entry) => [entry.id, entry]));
     expect(bySlug.get('a')?.code).toBe('SAVE10');
     expect(bySlug.get('a')?.logoUrl).toBe('https://icons.example/a.png');
-    expect(bySlug.get('b')?.logoUrl).toBe('https://www.verifiedpeplist.com/logos/b.png');
+    expect(bySlug.get('b')?.logoUrl).toBe('https://verifiedpeplist.com/logos/b.png');
     expect(bySlug.get('c')?.logoUrl).toBeNull();
   });
 
