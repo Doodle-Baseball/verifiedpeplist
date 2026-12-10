@@ -8,7 +8,14 @@ import { staticSeoPage } from '@/config/seo-pages';
 import { pageMetadata } from '@/lib/seo-defaults';
 import { getSeoOverride, withSeo } from '@/lib/seo';
 import { PageFaqSection } from '@/components/faq/page-faq-section';
-import { PricingComparisonExplainer } from '@/components/home/pricing-comparison-explainer';
+import { ComparisonIntroSection } from '@/components/home/comparison-intro-section';
+import { SupplierChecksSection } from '@/components/home/supplier-checks-section';
+import { PricePerMgSection } from '@/components/home/price-per-mg-section';
+import { CoaGuideSection } from '@/components/home/coa-guide-section';
+import { CouponDirectorySection } from '@/components/home/coupon-directory-section';
+import { ResearchToolsSection } from '@/components/home/research-tools-section';
+import { HowToCompareSection } from '@/components/home/how-to-compare-section';
+import { ClosingCtaSection } from '@/components/home/closing-cta-section';
 import { catalogueStats } from '@/lib/catalogue-stats';
 import { AccentedHeading } from '@/components/ui/accented-heading';
 import { PageSeo } from '@/components/seo/page-seo';
@@ -66,36 +73,38 @@ export default async function HomePage() {
           <PageSeo seo={PAGE} />
           <span className="animate-fade-up inline-flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-content shadow-card">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-            Live peptide price tracking
+            Research peptide price comparison
           </span>
 
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-[clamp(2.5rem,8vw,4.5rem)] font-black leading-[0.95] text-content">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
             {seo?.h1 ? (
               <AccentedHeading text={seo.h1} />
             ) : (
               <>
-                Peptide Pricing <span className="text-accent">Comparison.</span>
+                Compare peptide prices across research{' '}
+                <span className="text-accent">suppliers.</span>
               </>
             )}
           </h1>
           <p className="animate-fade-up animate-delay-200 mx-auto mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            Compare peptide prices across {suppliers.length.toLocaleString('en-US')} research suppliers with a free peptide price tool, normalised
-            to cost per mg.
+            Compare research peptide prices, explore suppliers and check the cost per milligram in one place.
+            Listings, supplier profiles, certificates of analysis and the coupon codes that are live today, so
+            the research does not mean opening a dozen sites at once.
           </p>
 
           <div className="animate-fade-up animate-delay-300 mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/price-checker"
+              href="#compare"
               className="btn-gradient inline-flex items-center gap-2 rounded-pill px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white"
             >
-              Compare prices
+              Compare peptide prices
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <Link
-              href="/coas"
-              className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-content shadow-card transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-lift"
+              href="/supplier"
+              className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-content shadow-card transition-[border-color,box-shadow] hover:border-brand hover:shadow-lift"
             >
-              View lab reports
+              Browse suppliers
             </Link>
           </div>
 
@@ -139,6 +148,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div id="compare" className="scroll-mt-24" />
       {cardData.length === 0 ? (
         <section className="mx-auto max-w-shell px-4 pb-4">
           <div className="rounded-card border border-dashed border-line bg-surface-raised p-10 text-center text-sm text-muted">
@@ -149,8 +159,15 @@ export default async function HomePage() {
         <ProductBrowser products={cardData} facets={facets} />
       )}
 
-      <div className="mx-auto max-w-shell px-4 pb-6 sm:pb-8">
-        <PricingComparisonExplainer stats={catalogueStats(suppliers, allOffers)} products={products} />
+      <div className="mx-auto max-w-shell space-y-6 px-4 pb-6 sm:pb-8">
+        <ComparisonIntroSection stats={catalogueStats(suppliers, allOffers)} />
+        <SupplierChecksSection />
+        <PricePerMgSection />
+        <CoaGuideSection />
+        <CouponDirectorySection />
+        <ResearchToolsSection />
+        <HowToCompareSection />
+        <ClosingCtaSection />
       </div>
 
       <section className="mx-auto max-w-shell px-4 pb-12">

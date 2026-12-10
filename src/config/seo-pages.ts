@@ -21,7 +21,7 @@ export const STATIC_SEO_PAGES = [
     group: 'Main pages',
     title: `${site.name} | Compare Peptide Prices by Cost per mg`,
     description: site.description,
-    h1: 'Peptide Pricing Comparison.',
+    h1: 'Compare Peptide Prices Across Research Suppliers',
   },
   {
     path: '/supplier',

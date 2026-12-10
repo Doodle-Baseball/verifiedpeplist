@@ -99,7 +99,7 @@ export const SCREENSHOT_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as con
 
 /** Who the applicant is told will contact them, shown on the listing page and in emails. */
 export const VENDOR_LISTING_CONTACT = {
-  name: `${site.publisher} Team`,
+  name: `${site.name} Team`,
   email: site.contactEmail,
   responseWindow: '24 hours',
 } as const;

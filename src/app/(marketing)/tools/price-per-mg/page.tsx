@@ -48,7 +48,7 @@ export default async function PricePerMgToolPage() {
             </span>
             Free tool
           </span>
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 text-4xl font-black leading-[0.95] tracking-tight text-content sm:text-6xl">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
             {seo?.h1 ? (
               seo.h1
             ) : (

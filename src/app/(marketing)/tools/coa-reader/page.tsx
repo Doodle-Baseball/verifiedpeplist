@@ -158,7 +158,7 @@ export default async function CoaReaderGuidePage() {
             </span>
             COA reader · Field guide
           </span>
-          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-4xl font-black leading-[0.95] text-content sm:text-6xl">
+          <h1 className="animate-fade-up animate-delay-100 mx-auto mt-6 max-w-4xl text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
             {seo?.h1 ? (
               seo.h1
             ) : (

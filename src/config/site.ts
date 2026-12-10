@@ -4,7 +4,7 @@ export const site = {
   nameParts: { lead: 'Verified', tail: 'PepList' },
 domain: 'www.verifiedpeplist.com',
   /** Named as author and publisher in page metadata and structured data. */
-  publisher: 'VerifiedPepList',
+  publisher: 'Verified Pep List',
   contactEmail: 'info@verifiedpeplist.com',
   /** Display form; `whatsappUrl` below builds the wa.me link from it. */
   whatsapp: '+1 260 218 1154',

@@ -84,7 +84,7 @@ export default async function CouponsPage() {
         {/* Black for the subject, brand green for the payload. The heading is
             usually an admin override, so the words are split at render time
             rather than hard-coded: an edit in /admin/seo keeps the colouring. */}
-        <h1 className="mt-4 max-w-4xl text-4xl font-black leading-none tracking-tight text-content sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
           <ThemedHeading text={seo?.h1 ?? 'Supplier coupon codes'} />
         </h1>
         <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">

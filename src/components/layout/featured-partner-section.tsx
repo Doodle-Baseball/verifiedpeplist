@@ -120,7 +120,7 @@ export function FeaturedPartnerSection({ promo, now = new Date() }: { promo: Pro
         id="featured-partner-heading"
         className="mt-3 text-[clamp(2rem,5vw,3.25rem)] font-black leading-[0.95] text-content"
       >
-        {month}&rsquo;s Best <span className="text-accent">Supplier.</span>
+        {month} Best <span className="text-accent">Supplier.</span>
       </h2>
 
       <div className="featured-ring mt-8 rounded-panel border-2 bg-surface-raised p-5 sm:p-8">

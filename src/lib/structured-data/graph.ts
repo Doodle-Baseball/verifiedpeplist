@@ -119,7 +119,7 @@ function organizationNode(isHomepage: boolean): JsonLdNode {
   return {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: site.name,
+    name: site.publisher,
     url: `${SITE_URL}/`,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
     email: site.contactEmail,

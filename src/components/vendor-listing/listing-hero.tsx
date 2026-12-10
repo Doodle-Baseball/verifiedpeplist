@@ -186,7 +186,7 @@ export function ListingHero({ heading, supplierCount }: { heading: string | null
             </span>
           </p>
 
-          <h1 className="animate-fade-up animate-delay-100 mt-6 text-4xl font-black leading-tight tracking-tight text-content sm:text-5xl lg:text-6xl">
+          <h1 className="animate-fade-up animate-delay-100 mt-6 text-3xl font-black leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
             {heading ? (
               <AccentedHeading text={heading} />
             ) : (
