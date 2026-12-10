@@ -6,6 +6,9 @@ import { site } from '@/config/site';
 import { LoadingScreen } from '@/components/layout/loading-screen';
 import { NavigationProgress } from '@/components/layout/navigation-progress';
 
+/** Google Tag Manager container. Public by design: it is read from the page's HTML. */
+const GTM_CONTAINER_ID = 'GTM-KHTNR9QG';
+
 /**
  * Self-hosted at build time rather than fetched from fonts.googleapis.com: a
  * cross-origin stylesheet in <head> blocks first paint on two extra DNS +
@@ -48,6 +51,9 @@ export const metadata: Metadata = {
   authors: [{ name: site.publisher }],
   creator: site.publisher,
   publisher: site.publisher,
+  // Bing Webmaster Tools ownership check. The token identifies the property,
+  // not an account, so it is safe in the markup it has to be served in.
+  verification: { other: { 'msvalidate.01': '3E673393D34B5A2EEDE46061E7D23FFE' } },
   // No `icons` block on purpose. Pointing at /favicon.png emitted a plain,
   // unhashed URL, and next.config caches that path for 30 days, so a new
   // favicon could never reach anyone who had already loaded the old one.
@@ -66,6 +72,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`(function(){var a='bis_skin_checked';function s(n){if(n.removeAttribute)n.removeAttribute(a);}
 new MutationObserver(function(m){for(var i=0;i<m.length;i++)s(m[i].target);}).observe(document.documentElement,{attributes:true,attributeFilter:[a],subtree:true});
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('['+a+']').forEach(s);});})();`}
+        </Script>
+        {/* Google Tag Manager's no-JavaScript fallback belongs immediately inside <body>. */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+            title="Google Tag Manager"
+            height="0"
+            width="0"
+            className="hidden"
+          />
+        </noscript>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');`}
         </Script>
         <NavigationProgress />
         <LoadingScreen />
