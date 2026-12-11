@@ -1,7 +1,7 @@
 import { cronAuthError, isTestRun } from '@/lib/monitoring/cron-auth';
 import { escapeHtml, htmlList, sendAlertEmail } from '@/lib/monitoring/alert-email';
 import { currentPageStatuses, recordPageStatuses } from '@/lib/monitoring/index-status';
-import { SITE_NOINDEX_REASON } from '@/lib/seo/indexing';
+import { isDeliberateNoindexReason } from '@/lib/seo/indexing';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -23,9 +23,9 @@ export async function GET(request: Request) {
 
   const statuses = await currentPageStatuses();
   const home = statuses.find((status) => status.path === '/');
-  // The site-wide noindex setting (INDEXABLE_PATHS) is deliberate, so it alone is not a problem;
+  // The homepage's own "Index" switch in /admin/seo is deliberate, so it alone is not a problem;
   // any other reason the homepage is noindex still alerts.
-  const homeProblems = home && !home.indexable ? home.reasons.filter((reason) => reason !== SITE_NOINDEX_REASON) : [];
+  const homeProblems = home && !home.indexable ? home.reasons.filter((reason) => !isDeliberateNoindexReason(reason)) : [];
   if (homeProblems.length > 0) problems.push(`The homepage is noindex: ${homeProblems.join('; ')}.`);
   try {
     const changed = await recordPageStatuses(statuses);

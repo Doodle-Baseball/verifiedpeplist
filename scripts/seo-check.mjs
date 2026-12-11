@@ -214,10 +214,10 @@ async function main() {
     if (isProduction) {
       const home = pages.find((page) => page.path === '/');
       if (!home || home.status !== 200) fail(`"/" answered ${home?.status ?? 'nothing'}`);
-      // The whole site is noindex on purpose for now (INDEXABLE_PATHS in
-      // src/lib/seo/indexing.ts), so this warns instead of stopping the deploy.
-      // Turn it back into fail() once "/" is meant to be indexed again.
-      else if (/noindex/i.test(home.robots ?? '')) warn('"/" outputs noindex (site is kept out of search on purpose)');
+      // Every page starts noindex until its "Index" switch is turned on in
+      // /admin/seo, so this warns instead of stopping the deploy. Turn it back
+      // into fail() once "/" is meant to be indexed again.
+      else if (/noindex/i.test(home.robots ?? '')) warn('"/" outputs noindex ("Index" is not switched on in /admin/seo)');
     }
 
     console.log(`[seo-check] ${pages.length} pages crawled, ${noindexCount} noindex.`);

@@ -10,9 +10,9 @@ const ORIGIN = `https://${site.domain}`;
  * actually indexable by the rules in src/lib/seo/indexing.ts.
  *
  * Listing a noindex URL asks a crawler to fetch a page that then tells it to go
- * away, so the filter is the point of the file, not an optimisation. While the
- * site-wide setting keeps only "/" in search, that is all this returns; it grows
- * on its own as pages become indexable.
+ * away, so the filter is the point of the file, not an optimisation. A page
+ * enters search only when its "Index" switch is turned on in /admin/seo, so
+ * this is empty until one is, and grows on its own from there.
  *
  * No `lastModified`: the per-page change dates are not tracked, and a generated
  * "now" on every page would tell search engines the whole site changed at every

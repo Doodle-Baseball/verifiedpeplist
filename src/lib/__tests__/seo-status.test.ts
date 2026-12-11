@@ -13,6 +13,21 @@ describe('seo-status', () => {
   it('falls back to defaults when a page has no override', () => {
     const seo = effectiveSeo(DEFAULTS, null);
     expect(seo).toMatchObject({ title: DEFAULTS.title, description: DEFAULTS.description, h1: DEFAULTS.h1, keywords: [] });
+    // No saved row means the "Index" switch has never been turned on.
+    expect(seo.robotsIndex).toBe(false);
+    expect(seoStatus(seo)).toBe('noindex');
+  });
+
+  it('scores an unindexed page on its text once the switch is on', () => {
+    const seo = effectiveSeo(DEFAULTS, {
+      metaTitle: null,
+      metaDescription: null,
+      h1: null,
+      keywords: [],
+      canonicalUrl: null,
+      robotsIndex: true,
+      robotsFollow: true,
+    });
     expect(seoStatus(seo)).toBe('needs-work'); // no keywords yet
   });
 

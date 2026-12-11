@@ -12,7 +12,6 @@ import { followRedirects, rowToSeoRedirect, type SeoRedirect, type SeoRedirectRo
 import { getInactiveReviewFacts, getPageQualityIndex, getSupplierTextContext } from '@/lib/seo/page-quality';
 import { QUALITY_RULES_ENFORCED } from '@/config/seo-quality';
 import {
-  applyIndexablePaths,
   indexDecision,
   isProductionDeployment,
   pageTypeForPath,
@@ -279,15 +278,6 @@ function decide(
   facts: PageQualityFacts | undefined,
   override: SeoOverride | null,
   isProduction = isProductionDeployment(),
-): IndexDecision {
-  return applyIndexablePaths(path, decideByRules(path, facts, override, isProduction));
-}
-
-function decideByRules(
-  path: string,
-  facts: PageQualityFacts | undefined,
-  override: SeoOverride | null,
-  isProduction: boolean,
 ): IndexDecision {
   const context = {
     isProduction,

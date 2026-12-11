@@ -58,24 +58,22 @@ export type PageQualityFacts =
 const PRIVATE_PATHS: ReadonlySet<string> = new Set(['/thanks', '/extension/welcome', '/extension/uninstalled', '/load']);
 
 /**
- * On 2026-12-02 the site owner chose to keep the whole site out of search: every
- * page is noindex, whatever its quality or admin switch says. (Until that date
- * the home page was the one exception.) Add a path here to let it be indexed
- * again, by the usual rules.
+ * A page is in search only while its "Index" switch is on in /admin/seo. The
+ * switch starts off on every page, which keeps the whole site out of search by
+ * default (the choice made on 2026-12-02) and leaves the toggle on the
+ * dashboard card as the one thing that puts a single page in.
  */
-const INDEXABLE_PATHS: ReadonlySet<string> = new Set<string>();
+export const ADMIN_INDEX_OFF_REASON = '"Index" is switched off in /admin/seo';
 
-/** The reason {@link applyIndexablePaths} gives; the daily alert ignores it because it is deliberate. */
-export const SITE_NOINDEX_REASON = 'the whole site is noindex (site setting)';
+/** A page with no /admin/seo row at all: never switched on, so never indexed. */
+export const ADMIN_INDEX_UNSET_REASON = '"Index" has never been switched on in /admin/seo';
 
-/** Takes every page outside {@link INDEXABLE_PATHS} out of search; the listed pages keep their own decision. */
-export function applyIndexablePaths(path: string, decision: IndexDecision): IndexDecision {
-  if (INDEXABLE_PATHS.has(path)) return decision;
-  return {
-    ...decision,
-    indexable: false,
-    reasons: [...decision.reasons, SITE_NOINDEX_REASON],
-  };
+/**
+ * Whether a noindex reason is the admin's own deliberate choice. The daily
+ * alert ignores these: a page nobody has switched on is not a fault.
+ */
+export function isDeliberateNoindexReason(reason: string): boolean {
+  return reason === ADMIN_INDEX_OFF_REASON || reason === ADMIN_INDEX_UNSET_REASON;
 }
 
 export interface IndexContext {
@@ -186,7 +184,9 @@ export function indexDecision(facts: PageQualityFacts, context: IndexContext): I
   if (facts.type === 'review' && context.contentV2 && facts.summaryWords === 0) {
     reasons.push('no review summary written yet (content v2)');
   }
-  if (context.adminRobotsIndex === false) reasons.push('"Index" is switched off in /admin/seo');
+  if (context.adminRobotsIndex !== true) {
+    reasons.push(context.adminRobotsIndex === false ? ADMIN_INDEX_OFF_REASON : ADMIN_INDEX_UNSET_REASON);
+  }
   if (enforced) {
     reasons.push(...failures);
     if (needsReadyTick(facts.type) && context.readyToIndex !== true) reasons.push('"Ready to index" is not ticked');
