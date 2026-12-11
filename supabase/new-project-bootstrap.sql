@@ -2,7 +2,7 @@
 -- new-project-bootstrap.sql
 -- VERIFIED full schema for bootstrapping a FRESH Supabase project.
 --
--- Contents: migrations/0001..0034 + PENDING_run_me.sql, concatenated in
+-- Contents: migrations/0001..0035 + PENDING_run_me.sql, concatenated in
 -- application order. (RUN_NOW_guides.sql is intentionally OMITTED: it is a
 -- duplicate of 0012_guides.sql by its own header.)
 --
@@ -2450,3 +2450,29 @@ create trigger page_faqs_set_updated_at
 alter table public.suppliers add column if not exists is_featured boolean not null default false;
 
 create index if not exists suppliers_is_featured_idx on public.suppliers (is_featured) where is_featured;
+
+
+-- =========================================================
+-- 0035_seo_index_switch_off_by_default.sql
+-- =========================================================
+-- The /admin/seo "Index" switch becomes the one thing that puts a page in search.
+--
+-- Run this once in the Supabase SQL editor, after 0034. It is safe to re-run.
+--
+-- Until now a hardcoded site-wide noindex (INDEXABLE_PATHS in
+-- src/lib/seo/indexing.ts) overruled the switch, so clicking Index or Noindex
+-- in the dashboard changed the stored value but never the page's robots tag.
+-- The blanket is gone; the switch is read instead. robots_index defaulted to
+-- true, though, so without this every saved page would enter search the moment
+-- that code deploys. Clearing it leaves the live site exactly as it is -- every
+-- page noindex -- and each page now goes into search only when someone turns
+-- its switch on in /admin/seo.
+--
+-- The UPDATE below is the one top-level UPDATE in this file. It is idempotent
+-- and only clears a flag; it deletes nothing.
+
+update public.seo_pages set robots_index = false where robots_index;
+
+-- A page nobody has switched on stays out of search, so a row created by a save
+-- or by the dashboard's bulk action starts off rather than on.
+alter table public.seo_pages alter column robots_index set default false;

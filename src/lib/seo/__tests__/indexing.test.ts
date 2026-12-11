@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  applyIndexablePaths,
+  ADMIN_INDEX_OFF_REASON,
+  ADMIN_INDEX_UNSET_REASON,
   indexDecision,
+  isDeliberateNoindexReason,
   indexStatusLabel,
   isIndexable,
   isProductionDeployment,
@@ -91,9 +93,16 @@ describe('indexDecision (B1)', () => {
     expect(indexStatusLabel(decision)).toBe('Not indexed – reason: preview deployment (only production is indexed)');
   });
 
-  it('respects the Index switch in /admin/seo', () => {
+  it('indexes a page only while its Index switch is on in /admin/seo', () => {
+    expect(isIndexable(GOOD_SUPPLIER, LIVE)).toBe(true);
     expect(isIndexable(GOOD_SUPPLIER, { ...LIVE, adminRobotsIndex: false })).toBe(false);
-    expect(isIndexable(GOOD_SUPPLIER, { ...LIVE, adminRobotsIndex: null })).toBe(true);
+    expect(indexDecision(GOOD_SUPPLIER, { ...LIVE, adminRobotsIndex: false }).reasons).toContain(ADMIN_INDEX_OFF_REASON);
+  });
+
+  it('keeps a page with no /admin/seo row out of search', () => {
+    const decision = indexDecision(GOOD_SUPPLIER, { ...LIVE, adminRobotsIndex: null });
+    expect(decision.indexable).toBe(false);
+    expect(decision.reasons).toContain(ADMIN_INDEX_UNSET_REASON);
   });
 
   it('never indexes a draft or an empty guide, enforced or not', () => {
@@ -106,6 +115,10 @@ describe('indexDecision (B1)', () => {
   it('never indexes the private flow pages', () => {
     expect(staticPageDecision('/thanks', LIVE).indexable).toBe(false);
     expect(staticPageDecision('/faqs', LIVE).indexable).toBe(true);
+  });
+
+  it('never indexes a private flow page even with its Index switch on', () => {
+    expect(staticPageDecision('/thanks', { ...LIVE, adminRobotsIndex: true }).indexable).toBe(false);
   });
 });
 
@@ -133,23 +146,26 @@ describe('isProductionDeployment', () => {
   });
 });
 
-describe('applyIndexablePaths (the whole site is noindex)', () => {
-  const indexable = staticPageDecision('/', LIVE);
+describe('the Index switch is what puts a page in search', () => {
+  const unset: IndexContext = { ...LIVE, adminRobotsIndex: null };
 
-  it('makes the home page noindex too, with the reason', () => {
-    const decision = applyIndexablePaths('/', indexable);
-    expect(decision.indexable).toBe(false);
-    expect(decision.reasons).toContain('the whole site is noindex (site setting)');
+  it.each(['/', '/supplier/purgo-labs', '/product/bpc-157', '/guide/storage', '/about'])(
+    'keeps %s noindex until its switch is on',
+    (path) => {
+      const off = staticPageDecision(path, unset);
+      expect(off.indexable).toBe(false);
+      expect(off.reasons).toContain(ADMIN_INDEX_UNSET_REASON);
+      expect(staticPageDecision(path, LIVE).indexable).toBe(true);
+    },
+  );
+
+  it('still refuses a preview deployment with the switch on', () => {
+    expect(staticPageDecision('/', { ...LIVE, isProduction: false }).indexable).toBe(false);
   });
 
-  it('keeps the home page noindex when its own rules say so', () => {
-    const preview = staticPageDecision('/', { ...LIVE, isProduction: false });
-    expect(applyIndexablePaths('/', preview).indexable).toBe(false);
-  });
-
-  it.each(['/supplier/purgo-labs', '/product/bpc-157', '/guide/storage', '/about'])('makes %s noindex, with the reason', (path) => {
-    const decision = applyIndexablePaths(path, indexable);
-    expect(decision.indexable).toBe(false);
-    expect(decision.reasons).toContain('the whole site is noindex (site setting)');
+  it('treats only the two switch reasons as the admin’s own choice', () => {
+    expect(isDeliberateNoindexReason(ADMIN_INDEX_OFF_REASON)).toBe(true);
+    expect(isDeliberateNoindexReason(ADMIN_INDEX_UNSET_REASON)).toBe(true);
+    expect(isDeliberateNoindexReason('preview deployment (only production is indexed)')).toBe(false);
   });
 });

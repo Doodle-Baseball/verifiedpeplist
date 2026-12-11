@@ -288,7 +288,7 @@ export function SeoEditDialog({ entry, onClose }: { entry: SeoEntry; onClose: ()
                   <input
                     type="checkbox"
                     name="robotsIndex"
-                    defaultChecked={override?.robotsIndex ?? true}
+                    defaultChecked={override?.robotsIndex ?? false}
                     className="sr-only"
                   />
                   <span className="min-w-0">

@@ -204,7 +204,10 @@ function isDefaultInput(input: SeoPageInput): boolean {
     input.keywords.length === 0 &&
     !input.canonicalUrl &&
     !input.ogImageUrl &&
-    input.robotsIndex &&
+    // Indexing is off by default, so leaving it on is a real setting worth a
+    // row: resetting here would delete the row and silently take the page back
+    // out of search.
+    !input.robotsIndex &&
     input.robotsFollow &&
     !input.readyToIndex &&
     !input.headHtml &&

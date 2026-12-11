@@ -61,7 +61,9 @@ export function effectiveSeo(defaults: SeoDefaults, override: SeoOverrideFields 
     // A saved list wins; the generated coupon and review pages fall back to their default keywords.
     keywords: override?.keywords.length ? override.keywords : (defaults.keywords ?? []),
     canonical: override?.canonicalUrl || defaults.path,
-    robotsIndex: override?.robotsIndex ?? true,
+    // A page with no saved row has never been switched on, and a page is only
+    // indexed while that switch is on, so "no row" means noindex.
+    robotsIndex: override?.robotsIndex ?? false,
     robotsFollow: override?.robotsFollow ?? true,
   };
 }
