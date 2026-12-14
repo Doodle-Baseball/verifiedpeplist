@@ -77,9 +77,13 @@ const nextConfig = {
     // Files served straight from /public are revalidated on every request by default; these change rarely.
     const staticAssetCache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
     return [
-      // Site-wide noindex: keep every page out of search engines (applies to all
-      // routes via X-Robots-Tag, which overrides any per-page robots meta tag).
-      { source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // Everything except the home page is kept out of search engines by this
+      // header, which overrides any per-page robots meta tag. ':path+' is one or
+      // more segments, so '/' is the one route it does not match: the home page is
+      // judged by its own robots meta tag (its "Index" switch in /admin/seo), like
+      // any other page. Changing this back to ':path*' puts the home page under the
+      // blanket again.
+      { source: '/:path+', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/product/:slug', headers: sharedPageCache },
       { source: '/supplier', headers: sharedPageCache },
       { source: '/supplier/:slug', headers: sharedPageCache },
