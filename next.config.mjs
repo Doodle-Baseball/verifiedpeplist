@@ -77,13 +77,20 @@ const nextConfig = {
     // Files served straight from /public are revalidated on every request by default; these change rarely.
     const staticAssetCache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
     return [
-      // Everything except the home page is kept out of search engines by this
-      // header, which overrides any per-page robots meta tag. ':path+' is one or
-      // more segments, so '/' is the one route it does not match: the home page is
-      // judged by its own robots meta tag (its "Index" switch in /admin/seo), like
-      // any other page. Changing this back to ':path*' puts the home page under the
-      // blanket again.
-      { source: '/:path+', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // Everything except the home page, /coupon and /supplier is kept out of
+      // search engines by this header, which overrides any per-page robots meta
+      // tag. '.+' is one or more characters, so '/' never matches, and the
+      // negative lookahead drops the two exempt paths: all three are judged by
+      // their own robots meta tag (their "Index" switch in /admin/seo), like any
+      // other page. The end-of-path anchor in each alternative keeps the
+      // exemption to those exact paths, so '/coupon/<vendor>-coupon-code',
+      // '/supplier/<slug>' and '/supplier-listing' stay under the blanket.
+      // Dropping a name from the lookahead puts that path back under it;
+      // '/:path*' puts every route, including the home page, back under it.
+      {
+        source: '/:path((?!coupon$|supplier$).+)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       { source: '/product/:slug', headers: sharedPageCache },
       { source: '/supplier', headers: sharedPageCache },
       { source: '/supplier/:slug', headers: sharedPageCache },
