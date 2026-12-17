@@ -77,8 +77,8 @@ const nextConfig = {
     // Files served straight from /public are revalidated on every request by default; these change rarely.
     const staticAssetCache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
     return [
-      // Everything except the home page, /coupon, /supplier and the three
-      // supplier profiles named in the lookahead is kept out of search engines
+      // Everything except the home page, /coupon, /supplier and the supplier
+      // profiles named in the lookahead is kept out of search engines
       // by this header, which overrides any per-page robots meta tag. '.+' is
       // one or more characters, so '/' never matches, and the negative lookahead
       // drops the exempt paths: each one is judged by its own robots meta tag
@@ -89,7 +89,8 @@ const nextConfig = {
       // lookahead puts that path back under it; '/:path*' puts every route,
       // including the home page, back under it.
       {
-        source: '/:path((?!coupon$|supplier$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/pspeptides$).+)',
+        source:
+          '/:path((?!coupon$|supplier$|supplier/american-peptides$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/pspeptides$|supplier/synthesis-peptides$).+)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       { source: '/product/:slug', headers: sharedPageCache },
