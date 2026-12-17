@@ -77,20 +77,27 @@ const nextConfig = {
     // Files served straight from /public are revalidated on every request by default; these change rarely.
     const staticAssetCache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
     return [
-      // Everything except the home page, /coupon, /supplier and the supplier
-      // profiles named in the lookahead is kept out of search engines
-      // by this header, which overrides any per-page robots meta tag. '.+' is
-      // one or more characters, so '/' never matches, and the negative lookahead
-      // drops the exempt paths: each one is judged by its own robots meta tag
-      // (its "Index" switch in /admin/seo), like any other page. The end-of-path
-      // anchor in each alternative keeps the exemption to those exact paths, so
-      // '/coupon/<vendor>-coupon-code', '/supplier-listing' and every other
-      // '/supplier/<slug>' stay under the blanket. Dropping a name from the
-      // lookahead puts that path back under it; '/:path*' puts every route,
-      // including the home page, back under it.
+      // Everything except the home page, /sitemap.xml, /robots.txt, /coupon,
+      // /supplier and the supplier profiles named in the lookahead is kept out of
+      // search engines by this header, which overrides any per-page robots meta
+      // tag. '.+' is one or more characters, so '/' never matches, and the
+      // negative lookahead drops the exempt paths: each one is judged by its own
+      // robots meta tag (its "Index" switch in /admin/seo), like any other page.
+      // The end-of-path anchor in each alternative keeps the exemption to those
+      // exact paths, so '/coupon/<vendor>-coupon-code', '/supplier-listing' and
+      // every other '/supplier/<slug>' stay under the blanket. Dropping a name
+      // from the lookahead puts that path back under it; '/:path*' puts every
+      // route, including the home page, back under it.
+      //
+      // /sitemap.xml and /robots.txt are exempt because they are the two files a
+      // search engine must fetch to discover everything else, and a noindex
+      // directive on them buys nothing: neither is a page that could rank.
+      // Search Console has been reported to answer "Couldn't fetch sitemap"
+      // while the header was present, which is reason enough not to carry it on
+      // them.
       {
         source:
-          '/:path((?!coupon$|supplier$|supplier/american-peptides$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/pspeptides$|supplier/synthesis-peptides$).+)',
+          '/:path((?!coupon$|robots\\.txt$|sitemap\\.xml$|supplier$|supplier/american-peptides$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/pspeptides$|supplier/synthesis-peptides$).+)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       { source: '/product/:slug', headers: sharedPageCache },
