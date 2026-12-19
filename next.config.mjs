@@ -97,7 +97,7 @@ const nextConfig = {
       // them.
       {
         source:
-          '/:path((?!coupon$|robots\\.txt$|sitemap\\.xml$|supplier$|supplier/american-peptides$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/pspeptides$|supplier/synthesis-peptides$).+)',
+          '/:path((?!coupon$|robots\\.txt$|sitemap\\.xml$|supplier$|supplier/alpha-peptides$|supplier/american-peptides$|supplier/biologix-labs$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/nura-peptide$|supplier/pspeptides$|supplier/simms-research$|supplier/synthesis-peptides$|supplier/true-peptides$).+)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       { source: '/product/:slug', headers: sharedPageCache },
