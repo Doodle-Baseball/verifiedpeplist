@@ -78,16 +78,19 @@ const nextConfig = {
     const staticAssetCache = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }];
     return [
       // Everything except the home page, /sitemap.xml, /robots.txt, /coupon,
-      // /supplier and the supplier profiles named in the lookahead is kept out of
-      // search engines by this header, which overrides any per-page robots meta
-      // tag. '.+' is one or more characters, so '/' never matches, and the
-      // negative lookahead drops the exempt paths: each one is judged by its own
-      // robots meta tag (its "Index" switch in /admin/seo), like any other page.
-      // The end-of-path anchor in each alternative keeps the exemption to those
-      // exact paths, so '/coupon/<vendor>-coupon-code', '/supplier-listing' and
-      // every other '/supplier/<slug>' stay under the blanket. Dropping a name
-      // from the lookahead puts that path back under it; '/:path*' puts every
-      // route, including the home page, back under it.
+      // /supplier and the supplier profiles is kept out of search engines by this
+      // header, which overrides any per-page robots meta tag. The path pattern
+      // needs one or more characters, so '/' never matches, and the negative
+      // lookahead drops the exempt paths: each one is judged by its own robots
+      // meta tag (its "Index" switch in /admin/seo), like any other page.
+      //
+      // The supplier alternative covers every profile at once: one path segment
+      // after /supplier, anchored at the end. Excluding the slash and anchoring is
+      // what keeps /supplier-listing, /coupon/<vendor>-coupon-code and any deeper
+      // /supplier/<slug>/<x> under the blanket. Being exempt here does not index a
+      // profile: its robots meta tag still comes from its own "Index" switch, and
+      // that switch starts off, so an inactive supplier's profile and the retired
+      // slugs that only redirect stay noindex.
       //
       // /sitemap.xml and /robots.txt are exempt because they are the two files a
       // search engine must fetch to discover everything else, and a noindex
@@ -97,7 +100,7 @@ const nextConfig = {
       // them.
       {
         source:
-          '/:path((?!coupon$|robots\\.txt$|sitemap\\.xml$|supplier$|supplier/alpha-peptides$|supplier/american-peptides$|supplier/biologix-labs$|supplier/disguised-alpha$|supplier/eon-peptides$|supplier/neurolabs-research$|supplier/nura-peptide$|supplier/pspeptides$|supplier/simms-research$|supplier/synthesis-peptides$|supplier/true-peptides$).+)',
+          '/:path((?!coupon$|robots\\.txt$|sitemap\\.xml$|supplier$|supplier/[^/]+$).+)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       { source: '/product/:slug', headers: sharedPageCache },
