@@ -66,7 +66,7 @@ const EXPLORE_VENDOR_COUNT = 6;
 
 /*
  * Every supplier page uses one layout, at the site owner's request (first built
- * for Nura Peptide): the About box above the catalogue, "Is {Name} legit?" and
+ * for Nura Peptide): the About box below the catalogue, "Is {Name} legit?" and
  * the live price table in place of "Why researchers choose" and the "vs other
  * suppliers" text, then the compact reviews + COA panel just before the FAQ,
  * whose questions come from the supplier's own record.
@@ -397,9 +397,6 @@ export default async function SupplierPage({
         {/* ---------------------------------------------------- Store details */}
         <StoreDetailsSection supplier={supplier} className="mt-12" />
 
-        {/* The About box leads into the catalogue. */}
-        <SupplierContentSections vendorName={supplier.name} content={supplierContent} keys={['about']} className="mt-12" />
-
         {/* ---------------------------------------------------------- Catalog */}
         <SupplierCatalogSection
           supplier={supplier}
@@ -411,6 +408,9 @@ export default async function SupplierPage({
           sizeParam={sizeParam}
           className="mt-12"
         />
+
+        {/* The About box reads after the catalogue, at the site owner's request. */}
+        <SupplierContentSections vendorName={supplier.name} content={supplierContent} keys={['about']} className="mt-12" />
 
         <SupplierLegitSection
           title={accentedTitle(sections.legit.title, supplier.name)}
