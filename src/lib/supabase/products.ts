@@ -34,6 +34,8 @@ export interface ProductRow {
   evidence_title?: string | null;
   evidence_description?: string | null;
   interactions_title?: string | null;
+  /** Added by 0036_faq_title.sql; undefined until that migration runs. */
+  faq_title?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -165,6 +167,7 @@ function researchFromTables(row: ProductRow, content: ProductContent | undefined
     })),
     interactionsTitle: row.interactions_title ?? null,
     interactions: (content?.interactions ?? []).map((item) => ({ pair: item.name, note: item.details })),
+    faqTitle: row.faq_title ?? null,
     faq: (content?.faqs ?? []).map((item) => ({ question: item.question, answer: item.answer })),
   };
 }
@@ -236,6 +239,7 @@ export function compoundInputToProductColumns(input: CompoundInput) {
     evidence_title: input.research.evidenceTitle,
     evidence_description: input.research.evidenceIntro,
     interactions_title: input.research.interactionsTitle,
+    faq_title: input.research.faqTitle,
   };
 }
 

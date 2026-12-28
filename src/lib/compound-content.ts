@@ -36,6 +36,7 @@ export const EMPTY_RESEARCH: ResearchSections = {
   evidence: [],
   interactionsTitle: null,
   interactions: [],
+  faqTitle: null,
   faq: [],
 };
 
@@ -66,6 +67,7 @@ export interface RawCompoundFields {
   forms: readonly string[];
   intakeTypes: readonly string[];
   purposePills: readonly string[];
+  faqTitle: string;
   faqs: readonly RepeatableItem[];
   benefitsTitle: string;
   benefitsDescription: string;
@@ -241,6 +243,7 @@ export function buildCompoundInput(raw: RawCompoundFields): CompoundInputResult 
         evidence,
         interactionsTitle: optionalText(raw.interactionsTitle),
         interactions,
+        faqTitle: optionalText(raw.faqTitle),
         faq,
       },
     },
@@ -280,6 +283,7 @@ export function researchFromLegacyJson(raw: unknown): ResearchSections {
       const link = text(item.link);
       return [{ title: text(item.title), body: optionalText(item.body), link: link && isHttpUrl(link) ? link : null }];
     }),
+    faqTitle: optionalText(json.faqTitle),
     interactionsTitle: optionalText(json.interactionsTitle),
     interactions: list('interactions').flatMap((item) => {
       if (!isRecord(item) || !text(item.pair)) return [];

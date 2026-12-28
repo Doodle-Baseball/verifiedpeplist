@@ -139,6 +139,7 @@ function fillResearch(real: ResearchSections, demo: Partial<ResearchSections>): 
     evidence: pick('evidence'),
     interactionsTitle: pick('interactionsTitle'),
     interactions: pick('interactions'),
+    faqTitle: pick('faqTitle'),
     faq: pick('faq'),
   };
 }

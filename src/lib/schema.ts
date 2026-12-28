@@ -206,6 +206,7 @@ export const researchSectionsSchema = z.object({
   evidence: z.array(evidenceSchema),
   interactionsTitle: z.string().nullable(),
   interactions: z.array(interactionSchema),
+  faqTitle: z.string().nullable(),
   faq: z.array(qaSchema),
 });
 export type ResearchSections = z.infer<typeof researchSectionsSchema>;

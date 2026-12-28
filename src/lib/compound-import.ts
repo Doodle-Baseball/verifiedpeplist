@@ -313,7 +313,10 @@ function parseRow(cells: readonly string[], columnIndex: ReadonlyMap<string, num
     forms,
     intakeTypes,
     purposePills,
-    // FAQs aren't part of the CSV format; an update keeps the compound's existing ones.
+    // FAQs aren't part of the CSV format; an update keeps the compound's existing
+    // ones, and import_compounds (0009) never writes faq_title, so a heading the
+    // compound already has survives an import too.
+    faqTitle: '',
     faqs: [],
     benefitsTitle: checked('benefits_title'),
     benefitsDescription: checked('benefits_description'),

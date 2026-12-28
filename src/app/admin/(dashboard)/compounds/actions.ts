@@ -73,6 +73,7 @@ function readCompoundInput(formData: FormData): CompoundInputResult {
     forms: valuesOf(formData, 'forms'),
     intakeTypes: valuesOf(formData, 'intakeTypes'),
     purposePills: valuesOf(formData, 'purposePills'),
+    faqTitle: textOf(formData, 'faqTitle'),
     faqs: itemsOf('faqs', 'FAQs'),
     benefitsTitle: textOf(formData, 'benefitsTitle'),
     benefitsDescription: textOf(formData, 'benefitsDescription'),

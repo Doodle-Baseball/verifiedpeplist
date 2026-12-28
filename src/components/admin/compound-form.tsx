@@ -175,6 +175,13 @@ export function CompoundForm({
         title="FAQs"
         description="Shown in the FAQ section, in this order. With none added, the page shows its standard questions."
       >
+        <Field
+          label="Main FAQ Title"
+          name="faqTitle"
+          defaultValue={research?.faqTitle ?? undefined}
+          placeholder="Frequently asked questions."
+          hint="Leave blank to use the default heading."
+        />
         <RepeatableList
           name="faqs"
           itemNoun="FAQ"

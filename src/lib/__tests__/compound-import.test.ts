@@ -62,6 +62,7 @@ const BLANK_FIELDS: RawCompoundFields = {
   forms: [],
   intakeTypes: [],
   purposePills: [],
+  faqTitle: '',
   faqs: [],
   benefitsTitle: '',
   benefitsDescription: '',

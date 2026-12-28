@@ -435,7 +435,13 @@ export default async function ProductPage({
           <div>
             <p className="eyebrow">Questions</p>
             <h2 id="faq-heading" className="mt-3 text-4xl font-black leading-none text-content sm:text-5xl">
-              Frequently asked <span className="italic text-accent">questions.</span>
+              {research.faqTitle ? (
+                accentLastWord(research.faqTitle)
+              ) : (
+                <>
+                  Frequently asked <span className="italic text-accent">questions.</span>
+                </>
+              )}
             </h2>
           </div>
 
