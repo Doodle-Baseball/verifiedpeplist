@@ -137,7 +137,14 @@ export function CompoundForm({
           placeholder="e.g. Healing, GLP-1, Longevity"
         />
         <TextArea
-          label="Description"
+          label="Intro Description"
+          name="introDescription"
+          defaultValue={compound?.introDescription ?? undefined}
+          rows={4}
+          hint="Opening paragraph, shown directly under the page title. Leave blank to reuse the Overview Description there."
+        />
+        <TextArea
+          label="Overview Description"
           name="description"
           defaultValue={compound?.description ?? compound?.summary ?? undefined}
           rows={5}

@@ -184,6 +184,11 @@ export default async function ProductPage({
   const faqs =
     research.faq.length > 0 ? research.faq.map((item) => ({ q: item.question, a: item.answer })) : genericFaqs;
 
+  // The header and the Overview box are separate paragraphs now. An unset intro
+  // falls back to the Overview text, which is what this page showed when the two
+  // shared a single field.
+  const introParagraph = product.introDescription ?? product.description ?? product.summary;
+
   return (
     <div className="mx-auto max-w-shell px-4 py-8 sm:py-10">
       <PageSeo seo={seoDefaults} dataDates={[lastUpdated]} product={offerSummary} />
@@ -245,9 +250,9 @@ export default async function ProductPage({
           <h1 className="animate-fade-up animate-delay-100 mt-4 text-4xl font-black text-content sm:text-5xl">
             {seo?.h1 || product.name}
           </h1>
-          {product.description ?? product.summary ? (
+          {introParagraph ? (
             <p className="animate-fade-up animate-delay-200 mt-3 max-w-4xl whitespace-pre-line text-base leading-7 text-muted">
-              {product.description ?? product.summary}
+              {introParagraph}
             </p>
           ) : null}
 

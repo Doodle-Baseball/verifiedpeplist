@@ -309,6 +309,9 @@ function parseRow(cells: readonly string[], columnIndex: ReadonlyMap<string, num
     name,
     category: categories.join(', '),
     description: cell('description'),
+    // Not a CSV column, and import_compounds (0009) never writes
+    // intro_description, so an import leaves an existing intro untouched.
+    introDescription: '',
     aliases,
     forms,
     intakeTypes,

@@ -13,6 +13,7 @@ const BLANK: RawCompoundFields = {
   name: 'Semaglutide',
   category: '',
   description: '',
+  introDescription: '',
   aliases: [],
   forms: [],
   intakeTypes: [],

@@ -49,6 +49,8 @@ export interface CompoundInput {
   name: string;
   category: string | null;
   description: string | null;
+  /** Header paragraph. Null means the page reuses `description` there. */
+  introDescription: string | null;
   aliases: string[];
   forms: ProductForm[];
   intakeTypes: IntakeType[];
@@ -63,6 +65,7 @@ export interface RawCompoundFields {
   name: string;
   category: string;
   description: string;
+  introDescription: string;
   aliases: readonly string[];
   forms: readonly string[];
   intakeTypes: readonly string[];
@@ -224,6 +227,7 @@ export function buildCompoundInput(raw: RawCompoundFields): CompoundInputResult 
       name,
       category: optionalText(raw.category),
       description: optionalText(raw.description),
+      introDescription: optionalText(raw.introDescription),
       aliases: uniqueValues(raw.aliases),
       forms,
       intakeTypes,

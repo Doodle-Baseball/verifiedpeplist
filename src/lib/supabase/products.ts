@@ -21,6 +21,8 @@ export interface ProductRow {
   images: string[];
   is_compound: boolean;
   description: string | null;
+  /** Added by 0037_intro_description.sql; undefined until that migration runs. */
+  intro_description?: string | null;
   purpose_pills: string[];
   /** Pre-0008 research JSON. Read only while the content tables don't exist yet. */
   research: unknown;
@@ -187,6 +189,7 @@ function rowToProduct(row: ProductRow, content: Map<string, ProductContent> | nu
     images: row.images,
     isCompound: row.is_compound,
     description: row.description,
+    introDescription: row.intro_description ?? null,
     purposePills: row.purpose_pills,
     research: content ? researchFromTables(row, content.get(row.slug)) : researchFromLegacyJson(row.research),
     primarySupplierSlug: row.primary_supplier_slug,
@@ -230,6 +233,7 @@ export function compoundInputToProductColumns(input: CompoundInput) {
     name: input.name,
     category: input.category,
     description: input.description,
+    intro_description: input.introDescription,
     aliases: input.aliases,
     forms: input.forms,
     intake_types: input.intakeTypes,

@@ -58,6 +58,7 @@ const BLANK_FIELDS: RawCompoundFields = {
   name: '',
   category: '',
   description: '',
+  introDescription: '',
   aliases: [],
   forms: [],
   intakeTypes: [],

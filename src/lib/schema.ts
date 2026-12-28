@@ -227,6 +227,11 @@ export const productSchema = z.object({
   /** False for multi-ingredient stacks/blends (e.g. "CJC-1295 + Ipamorelin"). */
   isCompound: z.boolean(),
   description: z.string().nullable(),
+  /**
+   * Opening paragraph under the page's h1. Null falls back to `description`,
+   * which is what every compound showed before this field existed.
+   */
+  introDescription: z.string().nullable().default(null),
   purposePills: z.array(z.string().min(1)),
   research: researchSectionsSchema,
   /** Vendor picked in the admin form's Vendor dropdown, if any, an association only, not an offer. */
